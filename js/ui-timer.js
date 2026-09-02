@@ -115,22 +115,43 @@ export function initTimerUI(engine, { onOpenWorkouts }) {
   }
 
   // ---- 感官回饋 ----
+  // 休息剩 10 秒就先喊「準備 ○○」，等動作開始才報名字太晚，人來不及就位
+  const READY_LEAD = 10;
+  const isRest = (k) => k === 'rest' || k === 'roundRest';
+  let readyIdx = null;   // 已經預告過下一個動作的休息段 index（null = 還沒預告過）
+
+  function speakReady(seg, idx) {
+    if (readyIdx === idx || !seg.nextName) return;
+    readyIdx = idx;
+    speak(`準備 ${seg.nextName}`);
+  }
+
   engine.addEventListener('segment', (e) => {
-    const { seg } = e.detail;
+    const { seg, idx } = e.detail;
     if (seg.kind === 'work') {
       sfx.goWork();
       buzz([0, 90, 60, 90]);
-      speak(seg.name);
-    } else if (seg.kind === 'rest' || seg.kind === 'roundRest') {
+      // 休息時已經喊過「準備 ○○」的話就不再報一次名字，免得兩句黏在一起
+      if (readyIdx !== idx - 1) speak(seg.name);
+    } else if (isRest(seg.kind)) {
       sfx.goRest();
       buzz(140);
-      speak('休息');
+      readyIdx = null;   // 倒帶回同一段休息時要能再喊一次
+      if (seg.duration === READY_LEAD && seg.nextName) {
+        // 剛好 10 秒的休息：second 事件跟這裡是同一個 tick，兩句話會互相 cancel，
+        // 所以併成一句在這裡講完。休息短於 10 秒則照舊，只喊「休息」。
+        readyIdx = idx;
+        speak(`休息，準備 ${seg.nextName}`);
+      } else {
+        speak('休息');
+      }
     }
   });
 
   // 倒數從 5 秒就開始提示：5-4 先用低一點的短音預告，3-2-1 才是那三聲重的
   engine.addEventListener('second', (e) => {
-    const { secondsLeft } = e.detail;
+    const { seg, idx, secondsLeft } = e.detail;
+    if (secondsLeft === READY_LEAD && isRest(seg.kind)) speakReady(seg, idx);
     if (secondsLeft > 5 || secondsLeft < 1) return;
     if (secondsLeft <= 3) {
       sfx.countdown();
@@ -155,7 +176,7 @@ export function initTimerUI(engine, { onOpenWorkouts }) {
     render(engine.current());
   });
 
-  engine.addEventListener('load', () => render(engine.current()));
+  engine.addEventListener('load', () => { readyIdx = null; render(engine.current()); });
   engine.addEventListener('tick', (e) => render(e.detail));
 
   rebindWakeLock(() => engine.running);
