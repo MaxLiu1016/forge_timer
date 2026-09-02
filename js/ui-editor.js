@@ -62,6 +62,7 @@ export function initEditorUI({ onWorkoutChanged, toast }) {
   bindNum(el.roundrest, 'roundRestSec', 0, 900);
   el.skiplast.addEventListener('change', () => {
     editing().skipLastRest = el.skiplast.checked;
+    render();      // 最後一張卡的休息秒數要跟著鎖起來／解開
     commit();
   });
 
@@ -121,6 +122,11 @@ export function initEditorUI({ onWorkoutChanged, toast }) {
   });
 
   function exCard(ex, i, w) {
+    // 勾了「略過每輪最後休息」，最後一個動作的休息秒數就永遠用不到。
+    // 欄位照樣顯示但鎖起來、標成 0，免得有人在那裡改半天卻發現沒作用；
+    // 原本的秒數留在資料裡不動，取消勾選就原封不動回來。
+    const restSkipped = !!w.skipLastRest && i === w.exercises.length - 1;
+
     const card = document.createElement('div');
     card.className = 'ex-card' + (openCards.has(ex.id) ? ' is-open' : '');
 
@@ -133,7 +139,7 @@ export function initEditorUI({ onWorkoutChanged, toast }) {
       <div class="ex-idx">${i + 1}</div>
       <div class="ex-head-main">
         <div class="ex-head-name"></div>
-        <div class="ex-head-meta">操 ${ex.workSec}s · 休 ${ex.restSec}s</div>
+        <div class="ex-head-meta">操 ${ex.workSec}s · ${restSkipped ? '進入每輪休息' : `休 ${ex.restSec}s`}</div>
       </div>
       <svg viewBox="0 0 24 24" class="ico ex-caret"><path d="M7 10l5 5 5-5"/></svg>`;
     head.querySelector('.ex-head-name').textContent = ex.name || `動作 ${i + 1}`;
@@ -158,9 +164,10 @@ export function initEditorUI({ onWorkoutChanged, toast }) {
           <span>執行秒數</span>
           <input type="number" class="i-work" min="1" max="3600" inputmode="numeric">
         </label>
-        <label class="field">
+        <label class="field${restSkipped ? ' is-off' : ''}">
           <span>休息秒數</span>
           <input type="number" class="i-rest" min="0" max="3600" inputmode="numeric">
+          ${restSkipped ? '<small class="field-note">已設定略過每輪最後休息</small>' : ''}
         </label>
       </div>
       <div class="ex-tools">
@@ -177,11 +184,13 @@ export function initEditorUI({ onWorkoutChanged, toast }) {
     iName.value = ex.name;
     iDesc.value = ex.desc || '';
     iWork.value = ex.workSec;
-    iRest.value = ex.restSec;
+    iRest.value = restSkipped ? 0 : ex.restSec;
+    iRest.disabled = restSkipped;
 
     const refreshHead = () => {
       head.querySelector('.ex-head-name').textContent = ex.name || `動作 ${i + 1}`;
-      head.querySelector('.ex-head-meta').textContent = `操 ${ex.workSec}s · 休 ${ex.restSec}s`;
+      head.querySelector('.ex-head-meta').textContent =
+        `操 ${ex.workSec}s · ${restSkipped ? '進入每輪休息' : `休 ${ex.restSec}s`}`;
     };
 
     iName.addEventListener('input', () => { ex.name = iName.value; refreshHead(); commit(); });
