@@ -70,6 +70,7 @@ function go(view) {
   $$('.tab').forEach((t) => t.classList.toggle('is-active', t.dataset.view === view));
   if (view === 'edit') editorUI.render();
   if (view === 'timer') timerUI.render();
+  if (view === 'settings') showVersion();
   location.hash = view;
 }
 $$('.tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.view)));
@@ -190,6 +191,34 @@ function markUnsupported(sel, note) {
 if (!canVibrate) markUnsupported('#p-vibrate', '這台裝置或瀏覽器沒有震動 API（iOS 全系列都沒有）');
 if (!canSpeak) markUnsupported('#p-voice', '這個瀏覽器不支援語音合成');
 if (!canMediaKeys) markUnsupported('#p-headset', '這個瀏覽器沒有 Media Session API');
+
+// 關於卡片顯示目前實際裝在這台裝置上的版本，一眼就知道更新生效了沒。
+// 直接讀 Cache Storage 的名字（由 sw.js 的 VERSION 決定），比在 HTML 裡另外
+// 寫死一組版本號可靠——那種寫法遲早會忘記跟著 sw.js 一起改。
+let versionRetried = false;
+async function showVersion() {
+  const el = $('#app-version');
+  try {
+    const num = (k) => parseInt(k.replace(/\D+/g, ''), 10) || 0;
+    const hit = (await caches.keys())
+      .filter((k) => k.startsWith('forge-'))
+      .sort((a, b) => num(a) - num(b))
+      .pop();
+    if (hit) {
+      el.textContent = hit.slice('forge-'.length);
+      return;
+    }
+    // 第一次造訪時 Service Worker 還在裝，快取要等一下才會出現；只重試一次，免得空轉
+    el.textContent = '開發模式（未安裝）';
+    if (!versionRetried && 'serviceWorker' in navigator) {
+      versionRetried = true;
+      navigator.serviceWorker.ready.then(() => setTimeout(showVersion, 300));
+    }
+  } catch {
+    el.textContent = '—';
+  }
+}
+showVersion();
 
 const light = $('#p-light');
 light.checked = store.prefs.theme === 'light';
