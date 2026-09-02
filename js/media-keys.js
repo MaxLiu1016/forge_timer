@@ -38,9 +38,17 @@ export function initMediaKeys(engine) {
   let audio = null;
   let armed = false;
 
+  // play 和 pause 都做同一件事——切換。
+  //
+  // 無聲音訊為了守住音訊焦點是一直在播的，iOS 又不見得吃我們設的 playbackState，
+  // 於是系統始終認為我們在播放，每按一下都送 pause：第一下暫停有效，第二下又是
+  // pause、對著已經停住的計時器做暫停，看起來就是「繼續沒反應」。
+  // 兩個都接成切換之後，系統送哪一個都對，一次按壓就是一次切換。
+  const toggle = () => { keepAlive(); engine.toggle(); };
+
   const handlers = {
-    play: () => { keepAlive(); engine.start(); },
-    pause: () => { keepAlive(); engine.pause(); },
+    play: toggle,
+    pause: toggle,
     nexttrack: () => { keepAlive(); engine.next(); },
     previoustrack: () => { keepAlive(); engine.prev(); },
     stop: () => { keepAlive(); engine.reset(); },
