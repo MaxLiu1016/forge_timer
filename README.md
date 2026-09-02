@@ -63,6 +63,7 @@ js/
   store.js              資料層：課表與偏好設定，存 localStorage
   engine.js             計時引擎：課表 → segment 時間軸，用時間戳推算進度
   feedback.js           嗶聲（WebAudio 合成，免音檔）、震動、語音、Wake Lock
+  media-keys.js         耳機按鍵控制（AirPods 捏柄／線控，Media Session API）
   ui-timer.js           計時頁渲染
   ui-editor.js          課表編輯頁
 sw.js                   Service Worker：預先快取 App shell
@@ -108,6 +109,11 @@ npm run icons
   iOS 規定要有使用者手勢才能發聲，所以第一次按播放時會先 `unlockAudio()`。
 - **階段色只作用在計時頁**：`#view-timer { --accent: var(--phase, ...) }`，
   後台編輯時介面顏色不會跟著計時器亂跳。
+- **耳機按鍵要先騙到音訊焦點**：系統只把播放鍵送給「正在放東西的那個 App」，
+  所以 `media-keys.js` 會循環播一段程式產生的無聲 WAV（振幅 1/32767，聽不見），
+  再用 Media Session API 掛 play / pause / nexttrack / previoustrack。
+  代價是它會佔走系統播放器，iOS 上開了這個功能背景音樂會被停掉，因此預設關閉。
+  另外全零的音訊會被部分 iOS 版本判定成沒在出聲而收回焦點，要塞最小振幅的抖動。
 
 ## iOS 主畫面 App 的兩個坑（踩過了，別再踩）
 

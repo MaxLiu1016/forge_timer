@@ -53,6 +53,7 @@ function defaultPrefs() {
     volume: 80,         // 嗶聲音量 0-100
     vibrate: true,      // 震動提示
     voice: false,       // 語音報動作名稱
+    headsetKeys: false, // 耳機按鍵控制（會佔用系統播放器，預設關）
     keepAwake: true,    // 螢幕恆亮
     theme: 'dark',
   };

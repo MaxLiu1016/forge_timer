@@ -5,6 +5,7 @@ import { initTimerUI, openSheet, closeSheets, fmt } from './ui-timer.js';
 import { initEditorUI } from './ui-editor.js';
 import { unlockAudio, applyVolume, sfx, canVibrate, canSpeak } from './feedback.js';
 import { initSortable } from './drag-sort.js';
+import { initMediaKeys, canMediaKeys } from './media-keys.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -45,6 +46,12 @@ engine.load(store.activeWorkout());
 
 const timerUI = initTimerUI(engine, { onOpenWorkouts: openWorkoutSheet });
 
+// 耳機按鍵。拿音訊焦點一定要在使用者手勢裡，所以掛在第一次觸控上；
+// 已經接手過就直接 return，重複觸發不花成本。
+const mediaKeys = initMediaKeys(engine);
+document.addEventListener('pointerdown', () => mediaKeys.arm(), true);
+document.addEventListener('keydown', () => mediaKeys.arm(), true);
+
 const editorUI = initEditorUI({
   toast,
   onWorkoutChanged() {
@@ -55,7 +62,7 @@ const editorUI = initEditorUI({
 editorUI.render();
 
 // 方便在 DevTools 裡直接操作／除錯
-window.__forge = { engine, store, go: (v) => go(v) };
+window.__forge = { engine, store, media: mediaKeys, go: (v) => go(v) };
 
 // ---------- 分頁路由 ----------
 function go(view) {
@@ -129,6 +136,7 @@ const prefMap = {
   '#p-sound': 'sound',
   '#p-vibrate': 'vibrate',
   '#p-voice': 'voice',
+  '#p-headset': 'headsetKeys',
   '#p-wake': 'keepAwake',
 };
 Object.entries(prefMap).forEach(([sel, key]) => {
@@ -138,6 +146,8 @@ Object.entries(prefMap).forEach(([sel, key]) => {
     store.prefs[key] = box.checked;
     store.savePrefs();
     if (key === 'sound' && box.checked) unlockAudio();
+    // 這裡本身就是使用者手勢，順手把音訊焦點接過來，不用等下一次觸控
+    if (key === 'headsetKeys') box.checked ? mediaKeys.arm() : mediaKeys.disarm();
   });
 });
 
@@ -179,6 +189,7 @@ function markUnsupported(sel, note) {
 }
 if (!canVibrate) markUnsupported('#p-vibrate', '這台裝置或瀏覽器沒有震動 API（iOS 全系列都沒有）');
 if (!canSpeak) markUnsupported('#p-voice', '這個瀏覽器不支援語音合成');
+if (!canMediaKeys) markUnsupported('#p-headset', '這個瀏覽器沒有 Media Session API');
 
 const light = $('#p-light');
 light.checked = store.prefs.theme === 'light';

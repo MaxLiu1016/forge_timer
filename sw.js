@@ -1,6 +1,6 @@
 // Service Worker：預先快取整個 App shell，離線可用
 // 改版時把 VERSION 加一，舊快取會自動清掉
-const VERSION = 'v11';
+const VERSION = 'v12';
 const CACHE = `forge-${VERSION}`;
 
 const ASSETS = [
@@ -13,6 +13,7 @@ const ASSETS = [
   './js/engine.js',
   './js/feedback.js',
   './js/drag-sort.js',
+  './js/media-keys.js',
   './js/ui-timer.js',
   './js/ui-editor.js',
   './icons/icon-192.png',

@@ -419,7 +419,8 @@ textarea { resize: vertical; min-height: 44px; line-height: 1.4; }
 #p-volume-val { color: var(--text); font-variant-numeric: tabular-nums; }
 /* 裝置不支援時把開關關掉並說明原因，免得使用者以為是壞掉 */
 .field-switch.is-unsupported { opacity: .55; }
-.field-switch .unsupported-note {
+.field-switch .unsupported-note,
+.field-switch .switch-note {
   display: block;
   font-size: 11px;
   font-weight: 400;
