@@ -138,18 +138,24 @@ function openWorkoutSheet() {
 // 課表並切過去；同一天只套用一次，所以當天手動改過、刪掉或切走都不會被蓋回來。
 // 預覽某天的菜單：網址加 ?menu=2026-12-22（會無視「同一天只套用一次」）。
 let syncingMenu = false;
-async function syncDailyMenu() {
-  if (!store.prefs.dailyMenu || syncingMenu) return;
-  const forced = new URLSearchParams(location.search).get('menu');
+// preview：手動預覽某天（設定頁「載入明天菜單」）。不記到 dailyMenuDate，
+// 所以到了那天開 App 還是會重新抓最新版本。
+async function syncDailyMenu({ previewKey } = {}) {
+  if (syncingMenu) return;
+  if (!previewKey && !store.prefs.dailyMenu) return;
+  const forced = previewKey || new URLSearchParams(location.search).get('menu');
   const key = forced || dateKey();
   if (!forced && store.data.dailyMenuDate === key) return;
 
   syncingMenu = true;
   try {
     const menu = await fetchMenu(key);
-    if (!menu) return; // 這天沒有菜單（週末、請假），什麼都不做
+    if (!menu) {
+      if (previewKey) toast(`${key} 還沒有菜單`);
+      return; // 這天沒有菜單（週末、請假），什麼都不做
+    }
 
-    store.data.dailyMenuDate = menu.date;
+    if (!previewKey) store.data.dailyMenuDate = menu.date;
     store.upsertWorkout(menuToWorkout(menu, uid));
 
     // 正在計時就不要把課表抽掉，等使用者自己切
@@ -165,11 +171,19 @@ async function syncDailyMenu() {
     toast(`已載入今日菜單${menu.title ? `：${menu.title}` : ''}`);
   } catch (err) {
     console.warn('[daily-menu]', key, err);
+    if (previewKey) toast('菜單載入失敗，確認網路後再試一次');
   } finally {
     syncingMenu = false;
   }
 }
 syncDailyMenu();
+$('#btn-menu-tomorrow').addEventListener('click', () => {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  syncDailyMenu({ previewKey: dateKey(d) }).then(() => {
+    if (store.data.activeId === DAILY_ID) go('timer');
+  });
+});
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') syncDailyMenu();
 });
