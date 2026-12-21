@@ -11,6 +11,7 @@
     "start": "node serve.mjs",
     "dev": "node serve.mjs",
     "icons": "node tools/icons-from-source.mjs",
-    "icons:procedural": "node tools/make-icons.mjs"
+    "icons:procedural": "node tools/make-icons.mjs",
+    "menu:check": "node tools/validate-menu.mjs"
   }
 }

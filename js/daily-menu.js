@@ -1,0 +1,102 @@
+// 每日菜單：從 menus/YYYY-MM-DD.json 讀當天的課表，放進一份固定的「今日菜單」課表
+//
+// 菜單檔由外部（例如每天排程的 Claude）寫進 repo 的 menus/ 資料夾，部署後 App 開啟時抓取。
+// 這個模組不碰 DOM，也不碰 localStorage，所以 Node 端的 tools/validate-menu.mjs 可以共用同一套檢查。
+
+export const DAILY_ID = 'w_daily';
+export const MAX_TOTAL_SEC = 30 * 60; // 午休 30 分鐘，整份菜單（含準備、休息）不能超過
+
+const WEEKDAY = ['日', '一', '二', '三', '四', '五', '六'];
+
+/** 裝置本地日期 → 'YYYY-MM-DD'（用本地時間，不用 toISOString，免得台灣早上 8 點前算成前一天） */
+export function dateKey(d = new Date()) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/** 'YYYY-MM-DD' → '12/22（一）' */
+export function shortLabel(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  const wd = new Date(y, m - 1, d).getDay();
+  return `${m}/${d}（${WEEKDAY[wd]}）`;
+}
+
+const int = (v, min, max, name) => {
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < min || n > max) {
+    throw new Error(`${name} 必須是 ${min}–${max} 的整數（收到 ${JSON.stringify(v)}）`);
+  }
+  return n;
+};
+const str = (v, name, { required = false, max = 200 } = {}) => {
+  if (v == null || v === '') {
+    if (required) throw new Error(`${name} 不能是空的`);
+    return '';
+  }
+  if (typeof v !== 'string') throw new Error(`${name} 必須是字串`);
+  return v.trim().slice(0, max);
+};
+
+/**
+ * 檢查並正規化菜單檔，不合格就 throw（訊息寫明哪個欄位錯）。
+ *
+ * MenuFile {
+ *   date: 'YYYY-MM-DD'
+ *   title: string              例如「下肢爆發 + 膝蓋保養」
+ *   workout: {
+ *     prepareSec, rounds, roundRestSec, skipLastRest,
+ *     exercises: [{ name, desc, workSec, restSec }]
+ *   }
+ * }
+ */
+export function normalizeMenu(raw, { expectDate } = {}) {
+  if (!raw || typeof raw !== 'object') throw new Error('菜單檔不是 JSON 物件');
+  const date = str(raw.date, 'date', { required: true });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`date 格式要是 YYYY-MM-DD（收到 ${date}）`);
+  if (expectDate && date !== expectDate) throw new Error(`date 是 ${date}，但檔名是 ${expectDate}`);
+
+  const w = raw.workout;
+  if (!w || typeof w !== 'object') throw new Error('缺少 workout');
+  if (!Array.isArray(w.exercises) || !w.exercises.length) throw new Error('workout.exercises 至少要一個動作');
+  if (w.exercises.length > 24) throw new Error('workout.exercises 最多 24 個動作');
+
+  return {
+    date,
+    title: str(raw.title, 'title', { max: 40 }),
+    workout: {
+      prepareSec: int(w.prepareSec ?? 10, 0, 120, 'workout.prepareSec'),
+      rounds: int(w.rounds ?? 1, 1, 10, 'workout.rounds'),
+      roundRestSec: int(w.roundRestSec ?? 0, 0, 300, 'workout.roundRestSec'),
+      skipLastRest: !!w.skipLastRest,
+      exercises: w.exercises.map((e, i) => ({
+        name: str(e?.name, `exercises[${i}].name`, { required: true, max: 30 }),
+        desc: str(e?.desc, `exercises[${i}].desc`, { max: 120 }),
+        workSec: int(e?.workSec, 5, 600, `exercises[${i}].workSec`),
+        restSec: int(e?.restSec ?? 0, 0, 300, `exercises[${i}].restSec`),
+      })),
+    },
+  };
+}
+
+/** 把菜單轉成 App 的 Workout（id 固定，每天覆蓋同一份，不會越堆越多） */
+export function menuToWorkout(menu, uid) {
+  const label = shortLabel(menu.date);
+  return {
+    id: DAILY_ID,
+    name: menu.title ? `今日菜單 ${label} · ${menu.title}` : `今日菜單 ${label}`,
+    menuDate: menu.date,
+    ...menu.workout,
+    exercises: menu.workout.exercises.map((e) => ({ id: uid(), ...e })),
+  };
+}
+
+/**
+ * 抓某天的菜單。回傳 null 代表那天沒有菜單（404，例如週末），其他錯誤會 throw。
+ * no-store：菜單是每天推上去的，不能被 HTTP 快取吃到舊的；離線備援交給 sw.js。
+ */
+export async function fetchMenu(key) {
+  const res = await fetch(`menus/${key}.json`, { cache: 'no-store' });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return normalizeMenu(await res.json(), { expectDate: key });
+}

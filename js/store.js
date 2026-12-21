@@ -55,6 +55,7 @@ function defaultPrefs() {
     voice: false,       // 語音報動作名稱
     headsetKeys: false, // 耳機按鍵控制（會佔用系統播放器，預設關）
     keepAwake: true,    // 螢幕恆亮
+    dailyMenu: true,    // 開 App 時自動載入當天的 menus/YYYY-MM-DD.json
     theme: 'dark',
   };
 }
@@ -120,6 +121,13 @@ export const store = {
     if (this.data.activeId === id) this.data.activeId = this.data.workouts[0].id;
     this.saveData();
     return true;
+  },
+  // 依 id 取代既有課表（保留原本位置），沒有就放到最前面
+  upsertWorkout(w) {
+    const i = this.data.workouts.findIndex((x) => x.id === w.id);
+    if (i >= 0) this.data.workouts[i] = w;
+    else this.data.workouts.unshift(w);
+    this.saveData();
   },
   moveWorkout(from, to) {
     const list = this.data.workouts;

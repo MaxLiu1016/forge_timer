@@ -49,8 +49,13 @@ node serve.mjs          # 或 npm start
 - 動作層級：名稱、描述、執行秒數、休息秒數，可上移下移、複製、刪除
 - 即時顯示「總長 / 實際運動時間 / 共幾段」，改完馬上反映到計時頁
 
+**每日菜單**
+- 開 App 時自動讀 `menus/<今天>.json`，放進「今日菜單」課表並切過去；沒有檔就照舊
+- 菜單可以由排程每天寫進 repo，格式與規則見 [`menus/README.md`](menus/README.md)
+- `npm run menu:check` 檢查菜單格式與總長（上限 30 分鐘）
+
 **設定頁**
-- 嗶聲、震動、語音報動作、運動中螢幕恆亮（Wake Lock）、淺色主題
+- 嗶聲、震動、語音報動作、運動中螢幕恆亮（Wake Lock）、自動載入每日菜單、淺色主題
 - 匯出 / 匯入 JSON（換手機用）、回復預設
 
 ## 檔案結構
@@ -66,6 +71,8 @@ js/
   media-keys.js         耳機按鍵控制（AirPods 捏柄／線控，Media Session API）
   ui-timer.js           計時頁渲染
   ui-editor.js          課表編輯頁
+  daily-menu.js         每日菜單：讀取、檢查、轉成課表（Node 端也共用）
+menus/                  每日菜單 JSON（YYYY-MM-DD.json），說明見 menus/README.md
 sw.js                   Service Worker：預先快取 App shell
 manifest.webmanifest    PWA 設定
 tools/
@@ -73,6 +80,7 @@ tools/
   icons-from-source.mjs 從原圖切出所有尺寸
   make-icons.mjs        備用：用程式畫一版圖示，不需要原圖
   png.mjs               迷你 PNG 編解碼器（只靠 node:zlib）
+  validate-menu.mjs     檢查 menus/ 裡的菜單檔
 serve.mjs               本機預覽用的靜態伺服器
 ```
 

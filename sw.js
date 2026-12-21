@@ -1,6 +1,6 @@
 // Service Worker：預先快取整個 App shell，離線可用
 // 改版時把 VERSION 加一，舊快取會自動清掉
-const VERSION = 'v15';
+const VERSION = 'v16';
 const CACHE = `forge-${VERSION}`;
 
 const ASSETS = [
@@ -16,6 +16,7 @@ const ASSETS = [
   './js/media-keys.js',
   './js/ui-timer.js',
   './js/ui-editor.js',
+  './js/daily-menu.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
@@ -42,6 +43,22 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const { request } = e;
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+
+  // 每日菜單：一定先問網路（每天都會推新的），斷線才用上次抓到的那份
+  if (new URL(request.url).pathname.includes('/menus/')) {
+    e.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(request.url, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(request.url).then((hit) => hit || new Response('', { status: 504 })))
+    );
+    return;
+  }
 
   // 導覽請求：優先連線取新版，失敗就吃快取（離線也開得起來）
   if (request.mode === 'navigate') {
