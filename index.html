@@ -54,6 +54,11 @@
     </div>
 
     <div class="totals">
+      <div class="load-row" id="load-row" hidden>
+        <label class="load-label" for="load-input" id="load-label">負重</label>
+        <input type="number" id="load-input" inputmode="decimal" step="0.5" min="0" max="500" placeholder="—">
+        <span class="load-unit">kg</span>
+      </div>
       <div class="totals-row">
         <span class="t-label">總進度</span>
         <span class="t-value"><b id="total-elapsed">00:00</b> / <span id="total-all">00:00</span></span>
@@ -179,6 +184,15 @@
         <h2 class="card-title">安裝到主畫面</h2>
         <p class="muted small">裝起來就跟一般 App 一樣全螢幕，離線也能用。</p>
         <button class="btn btn-block" id="btn-install">立即安裝</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">負重紀錄</h2>
+        <p class="muted small">練有負重的動作時，計時頁下方可以填公斤數，每個動作每天記一筆，存在這台手機。</p>
+        <div class="load-history" id="load-history"></div>
+        <div class="card-actions wrap">
+          <button class="btn btn-sm" id="btn-copy-loads">複製紀錄</button>
+        </div>
       </div>
 
       <div class="card">

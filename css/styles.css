@@ -252,6 +252,27 @@ body.is-urgent .big-time { animation: pulse .95s ease-in-out infinite; color: va
   flex: none;
 }
 
+/* ============ 負重輸入 ============ */
+.load-row { display: flex; align-items: center; gap: 8px; min-width: 0; margin-bottom: 4px; }
+.load-label {
+  flex: 1 1 auto; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 13px; color: var(--muted);
+}
+.load-label.is-saved::after { content: ' ✓'; color: var(--accent); }
+/* iOS 輸入框字小於 16px 會自動放大整頁，所以這格維持 16px */
+#load-input {
+  flex: 0 0 auto; width: 5.5em;
+  font-size: 16px; padding: 6px 10px;
+  text-align: right;
+}
+.load-unit { flex: 0 0 auto; font-size: 13px; color: var(--muted); }
+
+.load-history { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lh-item { min-width: 0; }
+.lh-name { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lh-vals { font-size: 13px; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+
 /* ============ 總進度 ============ */
 .totals { display: flex; flex-direction: column; gap: 6px; }
 .totals-row {

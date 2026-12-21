@@ -1,5 +1,7 @@
 // 計時頁的畫面渲染與互動
 import { sfx, buzz, speak, unlockAudio, acquireWakeLock, releaseWakeLock, rebindWakeLock } from './feedback.js';
+import { loads, parseKg } from './loads.js';
+import { dateKey } from './daily-menu.js';
 
 const $ = (s) => document.querySelector(s);
 const CIRC = 2 * Math.PI * 88;
@@ -49,6 +51,9 @@ export function initTimerUI(engine, { onOpenWorkouts }) {
     segCount: $('#seg-count'),
     stage: $('#stage'),
     tlList: $('#timeline-list'),
+    loadRow: $('#load-row'),
+    loadLabel: $('#load-label'),
+    loadInput: $('#load-input'),
   };
 
   el.ring.style.strokeDasharray = CIRC;
@@ -126,8 +131,59 @@ export function initTimerUI(engine, { onOpenWorkouts }) {
     speak(`準備 ${seg.nextName}`);
   }
 
+  // ---- 負重紀錄 ----
+  // 操的時候填這個動作的公斤數；休息時填剛做完的那個動作（剛做完的沒負重就換成下一個）。
+  // 預填：今天記過的 → 上次記的 → 菜單建議 → 空白
+  let loadSeg = null;   // 目前輸入框對應的 work segment
+
+  function loadTargetOf(cur) {
+    if (!cur || engine.finished) return null;
+    const { seg, idx } = cur;
+    if (seg.kind === 'work') return seg.weighted ? seg : null;
+    // 休息時：剛做完的動作有負重就記它，不然先給下一個動作（順便提醒要拿多重）
+    const isW = (x) => x && x.kind === 'work' && x.weighted;
+    const prev = engine.timeline.segments[idx - 1];
+    const next = engine.timeline.segments[idx + 1];
+    return isW(prev) ? prev : isW(next) ? next : null;
+  }
+
+  function defaultKg(seg) {
+    return loads.get(dateKey(), seg.name) ?? loads.last(seg.name) ?? seg.kg ?? null;
+  }
+
+  function renderLoad(cur) {
+    const target = loadTargetOf(cur);
+    el.loadRow.hidden = !target;
+    if (!target) { loadSeg = null; return; }
+    if (target !== loadSeg) {
+      loadSeg = target;
+      // 正在打字時不要把值蓋掉
+      if (document.activeElement !== el.loadInput) el.loadInput.value = defaultKg(target) ?? '';
+    }
+    el.loadLabel.textContent = `${target.name} 負重`;
+    el.loadLabel.classList.toggle('is-saved', loads.get(dateKey(), target.name) != null);
+  }
+
+  function saveLoadFromInput() {
+    if (!loadSeg) return;
+    loads.set(dateKey(), loadSeg.name, parseKg(el.loadInput.value));
+    el.loadLabel.classList.toggle('is-saved', loads.get(dateKey(), loadSeg.name) != null);
+  }
+  el.loadInput.addEventListener('change', saveLoadFromInput);
+  el.loadInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') el.loadInput.blur(); });
+
+  // 照預填的重量做完、沒去改數字：計時自然走過那個動作時就幫忙記一筆
+  function autoSaveFinished(prevSeg) {
+    if (!engine.running || !prevSeg || prevSeg.kind !== 'work' || !prevSeg.weighted) return;
+    const today = dateKey();
+    if (loads.get(today, prevSeg.name) != null) return;
+    const kg = prevSeg === loadSeg ? parseKg(el.loadInput.value) : defaultKg(prevSeg);
+    if (kg != null) loads.set(today, prevSeg.name, kg);
+  }
+
   engine.addEventListener('segment', (e) => {
     const { seg, idx } = e.detail;
+    autoSaveFinished(engine.timeline.segments[idx - 1]);
     if (seg.kind === 'work') {
       sfx.goWork();
       buzz([0, 90, 60, 90]);
@@ -240,6 +296,8 @@ export function initTimerUI(engine, { onOpenWorkouts }) {
     } else {
       el.round.textContent = `${w.rounds} 輪 · ${totalEx} 個動作`;
     }
+
+    renderLoad(cur);
 
     // 總進度
     el.tElapsed.textContent = fmt(engine.elapsed);

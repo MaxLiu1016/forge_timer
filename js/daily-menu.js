@@ -73,9 +73,20 @@ export function normalizeMenu(raw, { expectDate } = {}) {
         desc: str(e?.desc, `exercises[${i}].desc`, { max: 120 }),
         workSec: int(e?.workSec, 5, 600, `exercises[${i}].workSec`),
         restSec: int(e?.restSec ?? 0, 0, 300, `exercises[${i}].restSec`),
+        ...weightFields(e, i),
       })),
     },
   };
+}
+
+// 有負重的動作：weighted: true，kg 是建議重量（可省略，例如捲腹機自己調）
+function weightFields(e, i) {
+  if (e?.kg != null && !e.weighted) throw new Error(`exercises[${i}] 有 kg 就要加 weighted: true`);
+  if (!e?.weighted) return {};
+  if (e.kg == null) return { weighted: true };
+  const kg = Number(e.kg);
+  if (!Number.isFinite(kg) || kg <= 0 || kg > 200) throw new Error(`exercises[${i}].kg 必須是 0–200 的數字`);
+  return { weighted: true, kg };
 }
 
 /** 把菜單轉成 App 的 Workout（id 固定，每天覆蓋同一份，不會越堆越多） */

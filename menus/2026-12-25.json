@@ -23,13 +23,16 @@
         "name": "單臂啞鈴划船",
         "desc": "拉到腰側，左右各 15 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "淺靠牆蹲",
@@ -41,13 +44,16 @@
         "name": "單臂啞鈴划船",
         "desc": "拉到腰側，左右各 15 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "淺靠牆蹲",
@@ -59,13 +65,16 @@
         "name": "單臂啞鈴划船",
         "desc": "拉到腰側，左右各 15 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "淺靠牆蹲",
@@ -77,13 +86,16 @@
         "name": "單臂啞鈴划船",
         "desc": "拉到腰側，左右各 15 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "淺靠牆蹲",
@@ -95,13 +107,16 @@
         "name": "單臂啞鈴划船",
         "desc": "拉到腰側，左右各 15 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "淺靠牆蹲",
@@ -113,13 +128,16 @@
         "name": "單臂啞鈴划船",
         "desc": "拉到腰側，左右各 15 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "淺靠牆蹲",
@@ -131,13 +149,16 @@
         "name": "單臂啞鈴划船",
         "desc": "拉到腰側，左右各 15 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       }
     ]
   }

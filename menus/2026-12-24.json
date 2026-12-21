@@ -17,127 +17,162 @@
         "name": "站姿提踵",
         "desc": "膝蓋伸直，踮到最高停 1 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true
       },
       {
         "name": "站姿啞鈴肩推",
         "desc": "核心收緊，不要往後仰",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 8
       },
       {
         "name": "單手農夫走路（左手）",
         "desc": "12–16 kg，身體不歪，每輪換手",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 14
       },
       {
         "name": "站姿提踵",
         "desc": "膝蓋伸直，踮到最高停 1 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true
       },
       {
         "name": "站姿啞鈴肩推",
         "desc": "核心收緊，不要往後仰",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 8
       },
       {
         "name": "單手農夫走路（右手）",
         "desc": "12–16 kg，身體不歪，每輪換手",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 14
       },
       {
         "name": "站姿提踵",
         "desc": "膝蓋伸直，踮到最高停 1 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true
       },
       {
         "name": "站姿啞鈴肩推",
         "desc": "核心收緊，不要往後仰",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 8
       },
       {
         "name": "單手農夫走路（左手）",
         "desc": "12–16 kg，身體不歪，每輪換手",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 14
       },
       {
         "name": "站姿提踵",
         "desc": "膝蓋伸直，踮到最高停 1 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true
       },
       {
         "name": "站姿啞鈴肩推",
         "desc": "核心收緊，不要往後仰",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 8
       },
       {
         "name": "單手農夫走路（右手）",
         "desc": "12–16 kg，身體不歪，每輪換手",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 14
       },
       {
         "name": "站姿提踵",
         "desc": "膝蓋伸直，踮到最高停 1 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true
       },
       {
         "name": "站姿啞鈴肩推",
         "desc": "核心收緊，不要往後仰",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 8
       },
       {
         "name": "單手農夫走路（左手）",
         "desc": "12–16 kg，身體不歪，每輪換手",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 14
       },
       {
         "name": "站姿提踵",
         "desc": "膝蓋伸直，踮到最高停 1 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true
       },
       {
         "name": "站姿啞鈴肩推",
         "desc": "核心收緊，不要往後仰",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 8
       },
       {
         "name": "單手農夫走路（右手）",
         "desc": "12–16 kg，身體不歪，每輪換手",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 14
       },
       {
         "name": "站姿提踵",
         "desc": "膝蓋伸直，踮到最高停 1 秒",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true
       },
       {
         "name": "站姿啞鈴肩推",
         "desc": "核心收緊，不要往後仰",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 8
       },
       {
         "name": "單手農夫走路（左手）",
         "desc": "12–16 kg，身體不歪，每輪換手",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 14
       }
     ]
   }

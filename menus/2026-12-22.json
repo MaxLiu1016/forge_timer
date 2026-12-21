@@ -17,7 +17,9 @@
         "name": "啞鈴羅馬尼亞硬舉",
         "desc": "膝微彎不動，屁股往後推、背打直",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "伏地挺身",
@@ -29,13 +31,16 @@
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "啞鈴羅馬尼亞硬舉",
         "desc": "膝微彎不動，屁股往後推、背打直",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "伏地挺身",
@@ -47,13 +52,16 @@
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "啞鈴羅馬尼亞硬舉",
         "desc": "膝微彎不動，屁股往後推、背打直",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "伏地挺身",
@@ -65,13 +73,16 @@
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "啞鈴羅馬尼亞硬舉",
         "desc": "膝微彎不動，屁股往後推、背打直",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "伏地挺身",
@@ -83,13 +94,16 @@
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "啞鈴羅馬尼亞硬舉",
         "desc": "膝微彎不動，屁股往後推、背打直",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "伏地挺身",
@@ -101,13 +115,16 @@
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "啞鈴羅馬尼亞硬舉",
         "desc": "膝微彎不動，屁股往後推、背打直",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "伏地挺身",
@@ -119,13 +136,16 @@
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "啞鈴羅馬尼亞硬舉",
         "desc": "膝微彎不動，屁股往後推、背打直",
         "workSec": 30,
-        "restSec": 12
+        "restSec": 12,
+        "weighted": true,
+        "kg": 12
       },
       {
         "name": "伏地挺身",
@@ -137,31 +157,40 @@
         "name": "捲腹機",
         "desc": "慢慢捲到底停 1 秒再慢放",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true
       },
       {
         "name": "反向飛鳥（可略過）",
         "desc": "4–6 kg，手往兩側打開夾背",
         "workSec": 30,
-        "restSec": 30
+        "restSec": 30,
+        "weighted": true,
+        "kg": 5
       },
       {
         "name": "反向飛鳥（可略過）",
         "desc": "4–6 kg，手往兩側打開夾背",
         "workSec": 30,
-        "restSec": 30
+        "restSec": 30,
+        "weighted": true,
+        "kg": 5
       },
       {
         "name": "反向飛鳥（可略過）",
         "desc": "4–6 kg，手往兩側打開夾背",
         "workSec": 30,
-        "restSec": 30
+        "restSec": 30,
+        "weighted": true,
+        "kg": 5
       },
       {
         "name": "反向飛鳥（可略過）",
         "desc": "4–6 kg，手往兩側打開夾背",
         "workSec": 30,
-        "restSec": 30
+        "restSec": 30,
+        "weighted": true,
+        "kg": 5
       }
     ]
   }

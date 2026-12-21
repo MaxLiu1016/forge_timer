@@ -39,6 +39,8 @@ App 每次開啟（或從背景切回來）會抓 `menus/<今天的日期>.json`
 | `exercises[].desc` | 動作要點，休息時會預告；畫面最多顯示兩行 | 建議 20 字內 |
 | `exercises[].workSec` | 執行秒數 | 5–600 |
 | `exercises[].restSec` | 動作後休息秒數 | 0–300 |
+| `exercises[].weighted` | 有負重的動作設 `true`，計時頁會出現填公斤數的格子 | 選填 |
+| `exercises[].kg` | 建議重量（公斤），第一次練時預填；要搭配 `weighted: true` | 選填，0–200 |
 
 `exercises` 最多 30 個。想加熱身或收操（例如飛輪 3 分鐘、跑步機快走），或想做「同一個動作連做 4 組」，
 就把整份流程依序展開寫在 `exercises` 裡、`rounds` 設 1：熱身放最前面、循環照輪次列出來、收操放最後。

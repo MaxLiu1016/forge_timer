@@ -41,6 +41,8 @@ export function buildTimeline(w) {
         kind: 'work',
         name: ex.name || `動作 ${i + 1}`,
         desc: ex.desc || '',
+        weighted: !!ex.weighted,     // 有負重的動作，計時頁會給一格填公斤數
+        kg: ex.kg ?? null,           // 菜單建議的重量（沒有就 null）
         duration: Math.max(1, ex.workSec || 0),
         round: r,
         index: i + 1,

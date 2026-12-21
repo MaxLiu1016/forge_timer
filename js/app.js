@@ -7,6 +7,7 @@ import { unlockAudio, applyVolume, sfx, canVibrate, canSpeak } from './feedback.
 import { initSortable } from './drag-sort.js';
 import { initMediaKeys, canMediaKeys } from './media-keys.js';
 import { DAILY_ID, dateKey, fetchMenu, menuToWorkout } from './daily-menu.js';
+import { loads } from './loads.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -71,7 +72,7 @@ function go(view) {
   $$('.tab').forEach((t) => t.classList.toggle('is-active', t.dataset.view === view));
   if (view === 'edit') editorUI.render();
   if (view === 'timer') timerUI.render();
-  if (view === 'settings') showVersion();
+  if (view === 'settings') { showVersion(); renderLoadHistory(); }
   location.hash = view;
 }
 $$('.tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.view)));
@@ -186,6 +187,43 @@ $('#btn-menu-tomorrow').addEventListener('click', () => {
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') syncDailyMenu();
+});
+
+// ---------- 負重紀錄 ----------
+function renderLoadHistory() {
+  const box = $('#load-history');
+  box.innerHTML = '';
+  const hist = loads.history();
+  if (!hist.length) {
+    box.innerHTML = '<p class="muted small">還沒有紀錄。</p>';
+    return;
+  }
+  const md = (d) => d.slice(5).replace('-', '/').replace(/^0/, '').replace('/0', '/');
+  hist.forEach(({ name, entries }) => {
+    const item = document.createElement('div');
+    item.className = 'lh-item';
+    item.innerHTML = '<div class="lh-name"></div><div class="lh-vals"></div>';
+    item.querySelector('.lh-name').textContent = name;
+    item.querySelector('.lh-vals').textContent =
+      entries.slice(0, 12).map((e) => `${md(e.date)} ${e.kg}kg`).join(' · ');
+    box.appendChild(item);
+  });
+}
+
+$('#btn-copy-loads').addEventListener('click', async () => {
+  const text = loads.exportText();
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('已複製，可以直接貼給 Claude');
+  } catch {
+    // 複製被擋（舊版瀏覽器或沒權限）就改成下載檔案
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    a.download = `forge-loads-${dateKey()}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('已下載紀錄檔');
+  }
 });
 
 // ---------- 設定 ----------
