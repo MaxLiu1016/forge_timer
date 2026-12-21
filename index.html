@@ -196,6 +196,28 @@
       </div>
 
       <div class="card">
+        <h2 class="card-title">自動同步給 Claude</h2>
+        <p class="muted small" id="sync-status">尚未設定</p>
+        <label class="field">
+          <span>GitHub token（只存在這台手機）</span>
+          <input type="password" id="sync-token" class="input-16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="貼上 fine-grained token">
+        </label>
+        <label class="field">
+          <span>Repo</span>
+          <input type="text" id="sync-repo" class="input-16" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+        <label class="field">
+          <span>分支</span>
+          <input type="text" id="sync-branch" class="input-16" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+        <div class="card-actions wrap">
+          <button class="btn btn-sm" id="btn-sync-save">儲存並測試</button>
+          <button class="btn btn-ghost btn-sm" id="btn-sync-now">立即同步</button>
+          <button class="btn btn-danger btn-sm" id="btn-sync-clear">移除 token</button>
+        </div>
+      </div>
+
+      <div class="card">
         <h2 class="card-title">關於</h2>
         <p class="muted small"><b>FORGE 鍛</b> · 間歇訓練計時器 PWA<br>把自己鍛成形<br>離線可用 · 資料不外傳</p>
         <p class="muted small">版本 <b id="app-version">—</b></p>

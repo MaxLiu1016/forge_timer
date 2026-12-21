@@ -8,6 +8,7 @@ import { initSortable } from './drag-sort.js';
 import { initMediaKeys, canMediaKeys } from './media-keys.js';
 import { DAILY_ID, dateKey, fetchMenu, menuToWorkout } from './daily-menu.js';
 import { loads } from './loads.js';
+import { sync } from './sync.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -72,7 +73,7 @@ function go(view) {
   $$('.tab').forEach((t) => t.classList.toggle('is-active', t.dataset.view === view));
   if (view === 'edit') editorUI.render();
   if (view === 'timer') timerUI.render();
-  if (view === 'settings') { showVersion(); renderLoadHistory(); }
+  if (view === 'settings') { showVersion(); renderLoadHistory(); renderSyncForm(); }
   location.hash = view;
 }
 $$('.tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.view)));
@@ -209,6 +210,66 @@ function renderLoadHistory() {
     box.appendChild(item);
   });
 }
+
+// ---------- 自動同步 ----------
+sync.source(() => loads.exportText());
+loads.onChange(() => {
+  sync.markDirty();
+  renderSyncStatus();
+});
+
+function renderSyncStatus() {
+  const st = sync.settings;
+  const el = $('#sync-status');
+  if (!st.hasToken) el.textContent = '尚未設定，紀錄只存在這台手機。';
+  else if (st.dirty) el.textContent = '有新紀錄還沒同步，有網路時會自動傳。';
+  else if (st.lastSync) el.textContent = `已同步，最後一次 ${new Date(st.lastSync).toLocaleString('zh-TW', { hour12: false })}`;
+  else el.textContent = '已設定，還沒有紀錄要同步。';
+  $('#sync-token').placeholder = st.hasToken ? '已設定（要換才重新貼）' : '貼上 fine-grained token';
+}
+function renderSyncForm() {
+  const st = sync.settings;
+  $('#sync-repo').value = st.repo;
+  $('#sync-branch').value = st.branch;
+  $('#sync-token').value = '';
+  renderSyncStatus();
+}
+
+$('#btn-sync-save').addEventListener('click', async () => {
+  const btn = $('#btn-sync-save');
+  btn.disabled = true;
+  toast('測試中…');
+  const err = await sync.configure({
+    token: $('#sync-token').value,
+    repo: $('#sync-repo').value,
+    branch: $('#sync-branch').value,
+  });
+  btn.disabled = false;
+  renderSyncForm();
+  toast(err ? `沒成功：${err}` : '設定好了，之後填的重量會自動同步');
+});
+$('#btn-sync-now').addEventListener('click', async () => {
+  if (!sync.configured) { toast('先貼上 token 並按「儲存並測試」'); return; }
+  try {
+    await sync.flush(true);
+    toast('已同步');
+  } catch (err) {
+    toast(`同步失敗：${err.message}`);
+  }
+  renderSyncStatus();
+});
+$('#btn-sync-clear').addEventListener('click', () => {
+  if (!confirm('移除這台手機上的 token？之後紀錄只存在手機，不再自動同步。')) return;
+  sync.clear();
+  renderSyncForm();
+  toast('已移除 token');
+});
+
+// 開 App 時把上次沒傳成功的補傳；切到背景時也趁機傳
+sync.flush().catch(() => {}).finally(renderSyncStatus);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') sync.flush().catch(() => {});
+});
 
 $('#btn-copy-loads').addEventListener('click', async () => {
   const text = loads.exportText();

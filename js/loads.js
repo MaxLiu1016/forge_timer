@@ -16,7 +16,11 @@ function read() {
 }
 
 let data = read();
-const save = () => localStorage.setItem(KEY, JSON.stringify(data));
+const listeners = [];
+const save = () => {
+  localStorage.setItem(KEY, JSON.stringify(data));
+  listeners.forEach((fn) => fn());
+};
 
 /** 把輸入框的字串轉成公斤數；空白或不合理就回 null */
 export function parseKg(v) {
@@ -63,6 +67,11 @@ export const loads = {
 
   exportText() {
     return JSON.stringify({ app: 'forge_timer', unit: 'kg', exportedAt: new Date().toISOString(), log: data }, null, 2);
+  },
+
+  /** 紀錄有變動時通知（自動同步用） */
+  onChange(fn) {
+    listeners.push(fn);
   },
 
   reload() {

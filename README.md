@@ -58,6 +58,9 @@ node serve.mjs          # 或 npm start
 - 有負重的動作（菜單裡 `weighted: true`），計時頁下方會出現一格公斤數，預填上次記的重量或菜單建議
 - 每個動作每天記一筆，存在這台裝置；照預填重量做完沒改數字也會自動記
 - 設定頁「負重紀錄」看每個動作的歷史（新到舊），「複製紀錄」可以整份複製出去
+- 設定頁「自動同步給 Claude」：貼一次 GitHub fine-grained token（只給這個 repo 的 Contents 讀寫），
+  之後紀錄會自動寫到 `training-log` 分支的 `logs/loads.json`（不在 main，不會觸發部署）。
+  token 只存在手機的 localStorage，不會進 repo，也不在「匯出 JSON」裡。
 
 **設定頁**
 - 嗶聲、震動、語音報動作、運動中螢幕恆亮（Wake Lock）、自動載入每日菜單、淺色主題
@@ -78,6 +81,7 @@ js/
   ui-editor.js          課表編輯頁
   daily-menu.js         每日菜單：讀取、檢查、轉成課表（Node 端也共用）
   loads.js              負重紀錄：每個動作每天一筆，存 localStorage
+  sync.js               負重紀錄自動同步到 GitHub（training-log 分支）
 menus/                  每日菜單 JSON（YYYY-MM-DD.json），說明見 menus/README.md
 sw.js                   Service Worker：預先快取 App shell
 manifest.webmanifest    PWA 設定

@@ -1,6 +1,6 @@
 // Service Worker：預先快取整個 App shell，離線可用
 // 改版時把 VERSION 加一，舊快取會自動清掉
-const VERSION = 'v20';
+const VERSION = 'v21';
 const CACHE = `forge-${VERSION}`;
 
 const ASSETS = [
@@ -18,6 +18,7 @@ const ASSETS = [
   './js/ui-editor.js',
   './js/daily-menu.js',
   './js/loads.js',
+  './js/sync.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

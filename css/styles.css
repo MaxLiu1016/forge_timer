@@ -268,6 +268,9 @@ body.is-urgent .big-time { animation: pulse .95s ease-in-out infinite; color: va
 }
 .load-unit { flex: 0 0 auto; font-size: 13px; color: var(--muted); }
 
+/* iOS 輸入框字小於 16px 會自動放大整頁 */
+.input-16 { font-size: 16px !important; }
+
 .load-history { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .lh-item { min-width: 0; }
 .lh-name { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
