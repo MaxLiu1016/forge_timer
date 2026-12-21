@@ -35,8 +35,8 @@ App 每次開啟（或從背景切回來）會抓 `menus/<今天的日期>.json`
 | `workout.rounds` | 整份動作清單重複幾輪（循環訓練） | 1–10 |
 | `workout.roundRestSec` | 每輪之間的休息 | 0–300 |
 | `workout.skipLastRest` | 每輪最後一個動作後略過休息（改由輪間休息接手） | true / false |
-| `exercises[].name` | 動作名稱 | 必填，最多 30 字 |
-| `exercises[].desc` | 動作要點，休息時會預告 | 最多 120 字 |
+| `exercises[].name` | 動作名稱，顯示在圓環裡，太長會被截掉 | 必填，建議 10 字內 |
+| `exercises[].desc` | 動作要點，休息時會預告；畫面最多顯示兩行 | 建議 20 字內 |
 | `exercises[].workSec` | 執行秒數 | 5–600 |
 | `exercises[].restSec` | 動作後休息秒數 | 0–300 |
 

@@ -233,7 +233,10 @@ export function initTimerUI(engine, { onOpenWorkouts }) {
     if (done) {
       el.round.textContent = '已完成';
     } else if (seg.index > 0) {
-      el.round.textContent = `第 ${seg.round}/${w.rounds} 輪 · 動作 ${seg.index}/${totalEx}`;
+      // 每日菜單是攤平成 1 輪的長清單，「第 1/1 輪」只是多佔位子
+      el.round.textContent = w.rounds > 1
+        ? `第 ${seg.round}/${w.rounds} 輪 · 動作 ${seg.index}/${totalEx}`
+        : `動作 ${seg.index}/${totalEx}`;
     } else {
       el.round.textContent = `${w.rounds} 輪 · ${totalEx} 個動作`;
     }
