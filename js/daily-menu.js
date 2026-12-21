@@ -58,7 +58,7 @@ export function normalizeMenu(raw, { expectDate } = {}) {
   const w = raw.workout;
   if (!w || typeof w !== 'object') throw new Error('缺少 workout');
   if (!Array.isArray(w.exercises) || !w.exercises.length) throw new Error('workout.exercises 至少要一個動作');
-  if (w.exercises.length > 12) throw new Error('workout.exercises 最多 12 個動作');
+  if (w.exercises.length > 24) throw new Error('workout.exercises 最多 24 個動作');
 
   return {
     date,
