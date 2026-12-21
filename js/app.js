@@ -1,11 +1,12 @@
 // 進入點：路由、設定頁、課表切換、PWA 安裝
-import { store } from './store.js';
+import { store, uid } from './store.js';
 import { Engine, buildTimeline } from './engine.js';
 import { initTimerUI, openSheet, closeSheets, fmt } from './ui-timer.js';
 import { initEditorUI } from './ui-editor.js';
 import { unlockAudio, applyVolume, sfx, canVibrate, canSpeak } from './feedback.js';
 import { initSortable } from './drag-sort.js';
 import { initMediaKeys, canMediaKeys } from './media-keys.js';
+import { DAILY_ID, dateKey, fetchMenu, menuToWorkout } from './daily-menu.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -132,6 +133,47 @@ function openWorkoutSheet() {
   openSheet('#sheet-workouts');
 }
 
+// ---------- 每日菜單 ----------
+// 開 App（或從背景切回來）時抓 menus/<今天>.json。抓到新的一天就放進固定 id 的「今日菜單」
+// 課表並切過去；同一天只套用一次，所以當天手動改過、刪掉或切走都不會被蓋回來。
+// 預覽某天的菜單：網址加 ?menu=2026-12-22（會無視「同一天只套用一次」）。
+let syncingMenu = false;
+async function syncDailyMenu() {
+  if (!store.prefs.dailyMenu || syncingMenu) return;
+  const forced = new URLSearchParams(location.search).get('menu');
+  const key = forced || dateKey();
+  if (!forced && store.data.dailyMenuDate === key) return;
+
+  syncingMenu = true;
+  try {
+    const menu = await fetchMenu(key);
+    if (!menu) return; // 這天沒有菜單（週末、請假），什麼都不做
+
+    store.data.dailyMenuDate = menu.date;
+    store.upsertWorkout(menuToWorkout(menu, uid));
+
+    // 正在計時就不要把課表抽掉，等使用者自己切
+    if (engine.running) {
+      editorUI.render();
+      toast('今日菜單已更新，練完可以在課表清單切過去');
+      return;
+    }
+    store.setActive(DAILY_ID);
+    engine.load(store.activeWorkout());
+    editorUI.focusWorkout(DAILY_ID);
+    timerUI.render();
+    toast(`已載入今日菜單${menu.title ? `：${menu.title}` : ''}`);
+  } catch (err) {
+    console.warn('[daily-menu]', key, err);
+  } finally {
+    syncingMenu = false;
+  }
+}
+syncDailyMenu();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') syncDailyMenu();
+});
+
 // ---------- 設定 ----------
 const prefMap = {
   '#p-sound': 'sound',
@@ -139,6 +181,7 @@ const prefMap = {
   '#p-voice': 'voice',
   '#p-headset': 'headsetKeys',
   '#p-wake': 'keepAwake',
+  '#p-daily': 'dailyMenu',
 };
 Object.entries(prefMap).forEach(([sel, key]) => {
   const box = $(sel);
@@ -149,6 +192,7 @@ Object.entries(prefMap).forEach(([sel, key]) => {
     if (key === 'sound' && box.checked) unlockAudio();
     // 這裡本身就是使用者手勢，順手把音訊焦點接過來，不用等下一次觸控
     if (key === 'headsetKeys') box.checked ? mediaKeys.arm() : mediaKeys.disarm();
+    if (key === 'dailyMenu' && box.checked) syncDailyMenu();
   });
 });
 

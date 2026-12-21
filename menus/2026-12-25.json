@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-25",
+  "title": "爆發 + 膝蓋保養",
+  "workout": {
+    "prepareSec": 15,
+    "rounds": 4,
+    "roundRestSec": 60,
+    "skipLastRest": true,
+    "exercises": [
+      {
+        "name": "雙腳全力起跳",
+        "desc": "每 5 秒跳一次，盡全力往上，落地屈膝停穩；跟週二比比看有沒有更輕鬆",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "啞鈴懸垂上膊",
+        "desc": "兩手各一顆輕啞鈴（6–10 kg），從大腿中段快速伸髖把啞鈴帶到肩上，重點在速度",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "啞鈴反向弓箭步",
+        "desc": "往後跨，前腳膝蓋對準腳尖，左右交替",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "靠牆靜蹲",
+        "desc": "背貼牆、膝蓋約 60–90 度撐住不動，膝蓋不舒服就蹲淺一點",
+        "workSec": 30,
+        "restSec": 60
+      }
+    ]
+  }
+}

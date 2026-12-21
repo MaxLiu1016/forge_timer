@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-24",
+  "title": "上半身 + 核心（打完球隔天）",
+  "workout": {
+    "prepareSec": 15,
+    "rounds": 4,
+    "roundRestSec": 60,
+    "skipLastRest": true,
+    "exercises": [
+      {
+        "name": "啞鈴地板臥推",
+        "desc": "躺在瑜珈墊上推，手肘碰地就推起，選能做 8–10 下的重量",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "單臂啞鈴划船",
+        "desc": "一手撐膝或撐牆，啞鈴拉到腰側，左右各 15 秒",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "站姿啞鈴肩推",
+        "desc": "核心收緊、不要往後仰，推到手臂伸直",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "棒式",
+        "desc": "手肘撐墊，身體一直線，屁股不要翹也不要塌",
+        "workSec": 30,
+        "restSec": 60
+      }
+    ]
+  }
+}
