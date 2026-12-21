@@ -178,7 +178,22 @@ async function syncDailyMenu({ previewKey } = {}) {
     syncingMenu = false;
   }
 }
-syncDailyMenu();
+// 「今日菜單」課表裝的那天的菜單檔如果後來被改過（例如加了負重欄位、換了動作），
+// 開 App 時自動換成新版。檔案沒變就不動，當天手動改的內容會留著。
+async function refreshDailySlot() {
+  const w = store.data.workouts.find((x) => x.id === DAILY_ID);
+  if (!w?.menuDate || engine.running || !store.prefs.dailyMenu) return;
+  let menu;
+  try { menu = await fetchMenu(w.menuDate); } catch { return; }
+  if (!menu || w.menuSrc === JSON.stringify(menu)) return;
+  store.upsertWorkout(menuToWorkout(menu, uid));
+  if (store.data.activeId === DAILY_ID && !engine.running && engine.elapsed === 0) {
+    engine.load(store.activeWorkout());
+  }
+  editorUI.render();
+}
+
+syncDailyMenu().finally(refreshDailySlot);
 $('#btn-menu-tomorrow').addEventListener('click', () => {
   const d = new Date();
   d.setDate(d.getDate() + 1);
@@ -187,7 +202,7 @@ $('#btn-menu-tomorrow').addEventListener('click', () => {
   });
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') syncDailyMenu();
+  if (document.visibilityState === 'visible') syncDailyMenu().finally(refreshDailySlot);
 });
 
 // ---------- 負重紀錄 ----------

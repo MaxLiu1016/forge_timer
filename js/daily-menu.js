@@ -96,6 +96,7 @@ export function menuToWorkout(menu, uid) {
     id: DAILY_ID,
     name: menu.title ? `今日菜單 ${label} · ${menu.title}` : `今日菜單 ${label}`,
     menuDate: menu.date,
+    menuSrc: JSON.stringify(menu),   // 記下套用時的菜單內容，之後檔案有改就知道要更新
     ...menu.workout,
     exercises: menu.workout.exercises.map((e) => ({ id: uid(), ...e })),
   };
