@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "title": "臀部 + 拉 + 核心",
+  "title": "飛輪有氧",
   "workout": {
     "prepareSec": 15,
     "rounds": 1,
@@ -11,133 +11,25 @@
         "name": "飛輪熱身",
         "desc": "座椅調高、低阻力輕鬆踩",
         "workSec": 180,
-        "restSec": 30
+        "restSec": 0
       },
       {
-        "name": "啞鈴臀橋",
-        "desc": "腳跟推地抬臀，頂端停 2 秒",
-        "workSec": 30,
-        "restSec": 12
+        "name": "飛輪穩定有氧 1/2",
+        "desc": "能講完整句子的強度，不要喘",
+        "workSec": 600,
+        "restSec": 0
       },
       {
-        "name": "單臂啞鈴划船",
-        "desc": "拉到腰側，左右各 15 秒",
-        "workSec": 30,
-        "restSec": 12
+        "name": "飛輪穩定有氧 2/2",
+        "desc": "能講完整句子的強度，不要喘",
+        "workSec": 600,
+        "restSec": 0
       },
       {
-        "name": "棒式",
-        "desc": "身體一直線，不翹不塌",
-        "workSec": 30,
-        "restSec": 60
-      },
-      {
-        "name": "啞鈴臀橋",
-        "desc": "腳跟推地抬臀，頂端停 2 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "單臂啞鈴划船",
-        "desc": "拉到腰側，左右各 15 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "棒式",
-        "desc": "身體一直線，不翹不塌",
-        "workSec": 30,
-        "restSec": 60
-      },
-      {
-        "name": "啞鈴臀橋",
-        "desc": "腳跟推地抬臀，頂端停 2 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "單臂啞鈴划船",
-        "desc": "拉到腰側，左右各 15 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "棒式",
-        "desc": "身體一直線，不翹不塌",
-        "workSec": 30,
-        "restSec": 60
-      },
-      {
-        "name": "啞鈴臀橋",
-        "desc": "腳跟推地抬臀，頂端停 2 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "單臂啞鈴划船",
-        "desc": "拉到腰側，左右各 15 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "棒式",
-        "desc": "身體一直線，不翹不塌",
-        "workSec": 30,
-        "restSec": 60
-      },
-      {
-        "name": "啞鈴臀橋",
-        "desc": "腳跟推地抬臀，頂端停 2 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "單臂啞鈴划船",
-        "desc": "拉到腰側，左右各 15 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "棒式",
-        "desc": "身體一直線，不翹不塌",
-        "workSec": 30,
-        "restSec": 60
-      },
-      {
-        "name": "啞鈴臀橋",
-        "desc": "腳跟推地抬臀，頂端停 2 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "單臂啞鈴划船",
-        "desc": "拉到腰側，左右各 15 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "棒式",
-        "desc": "身體一直線，不翹不塌",
-        "workSec": 30,
-        "restSec": 60
-      },
-      {
-        "name": "啞鈴臀橋",
-        "desc": "腳跟推地抬臀，頂端停 2 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "單臂啞鈴划船",
-        "desc": "拉到腰側，左右各 15 秒",
-        "workSec": 30,
-        "restSec": 12
-      },
-      {
-        "name": "棒式",
-        "desc": "身體一直線，不翹不塌",
-        "workSec": 30,
-        "restSec": 60
+        "name": "飛輪緩和",
+        "desc": "放慢、阻力調最低",
+        "workSec": 120,
+        "restSec": 0
       }
     ]
   }
