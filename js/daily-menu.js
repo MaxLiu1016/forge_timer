@@ -45,7 +45,7 @@ const str = (v, name, { required = false, max = 200 } = {}) => {
  *   title: string              例如「下肢爆發 + 膝蓋保養」
  *   workout: {
  *     prepareSec, rounds, roundRestSec, skipLastRest,
- *     exercises: [{ name, desc, workSec, restSec }]
+ *     exercises: [{ name, desc, workSec, restSec, weighted?, kg?, optional? }]
  *   }
  * }
  */
@@ -74,6 +74,7 @@ export function normalizeMenu(raw, { expectDate } = {}) {
         workSec: int(e?.workSec, 5, 600, `exercises[${i}].workSec`),
         restSec: int(e?.restSec ?? 0, 0, 300, `exercises[${i}].restSec`),
         ...weightFields(e, i),
+        ...(e?.optional === true ? { optional: true } : {}),   // 加練
       })),
     },
   };

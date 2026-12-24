@@ -257,7 +257,7 @@ export function initTimerUI(engine, { onOpenWorkouts }) {
     el.body.dataset.phase = phase;
     el.body.classList.toggle('is-urgent', engine.running && cur.remaining <= 5.2 && cur.remaining > 0);
 
-    el.phase.textContent = done ? '完成' : PHASE_TEXT[seg.kind];
+    el.phase.textContent = done ? '完成' : seg.optional ? '加練' : PHASE_TEXT[seg.kind];
     el.time.textContent = done ? '✓' : bigTime(cur.remaining);
 
     // 操的時候看動作名稱；休息／準備的時候先預告下一個動作，讓人有時間就位

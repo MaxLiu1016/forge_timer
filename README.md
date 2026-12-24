@@ -62,6 +62,13 @@ node serve.mjs          # 或 npm start
   之後紀錄會自動寫到 `training-log` 分支的 `logs/loads.json`（不在 main，不會觸發部署）。
   token 只存在手機的 localStorage，不會進 repo，也不在「匯出 JSON」裡。
 
+**運動紀錄**
+- 最後一個主菜動作結束就自動記一次運動，不用按；加練（菜單裡 `optional: true`）附在同一筆，記做了幾組
+- 只算計時真的在跑的秒數：主菜的動作時間要跑到七成以上才記，用「下一段」或流程總覽跳過的不算
+- 同一天同一份課表只記一筆，重跑或重開 App 不會重複；做到一半關掉，當天回來可以接著累計
+- 日期用手機本地時間。設定頁「運動紀錄」看本週次數和最近十筆，任何課表（不只每日菜單）都會記
+- 跟負重紀錄用同一組設定，自動寫到 `training-log` 分支的 `logs/workouts.json`，格式見 `js/workouts.js` 開頭
+
 **設定頁**
 - 嗶聲、震動、語音報動作、運動中螢幕恆亮（Wake Lock）、自動載入每日菜單、淺色主題
 - 匯出 / 匯入 JSON（換手機用）、回復預設
@@ -81,7 +88,8 @@ js/
   ui-editor.js          課表編輯頁
   daily-menu.js         每日菜單：讀取、檢查、轉成課表（Node 端也共用）
   loads.js              負重紀錄：每個動作每天一筆，存 localStorage
-  sync.js               負重紀錄自動同步到 GitHub（training-log 分支）
+  workouts.js           運動紀錄：主菜做完記一筆、加練另計，存 localStorage
+  sync.js               負重與運動紀錄自動同步到 GitHub（training-log 分支）
 menus/                  每日菜單 JSON（YYYY-MM-DD.json），說明見 menus/README.md
 sw.js                   Service Worker：預先快取 App shell
 manifest.webmanifest    PWA 設定
@@ -168,7 +176,6 @@ Cache Storage 的名字（`forge-vNN`）得來的，不是另外寫死的字串�
 
 ## 之後可以加的東西
 
-- 訓練紀錄：完成一次存一筆，看每週累積時間
 - 動作圖片 / 短影片示範（存 IndexedDB，離線也看得到）
 - 課表分享：把 JSON 壓進網址的 hash，傳連結給朋友就能匯入
 - Apple Watch / 藍牙心率顯示

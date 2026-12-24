@@ -5,7 +5,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeMenu, MAX_TOTAL_SEC } from '../js/daily-menu.js';
-import { buildTimeline } from '../js/engine.js';
+import { buildTimeline, isOptional } from '../js/engine.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = join(ROOT, 'menus');
@@ -26,6 +26,12 @@ for (const file of files) {
     const { total } = buildTimeline(menu.workout);
     if (total > MAX_TOTAL_SEC) throw new Error(`總長 ${mmss(total)}，超過 ${mmss(MAX_TOTAL_SEC)}`);
     const w = menu.workout;
+    const opt = w.exercises.map(isOptional);
+    if (opt.includes(true)) {
+      if (!opt.includes(false)) throw new Error('全部都是加練，至少要有一個主菜動作');
+      if (w.rounds > 1) throw new Error('有加練時 rounds 要是 1，把流程展開寫');
+      if (opt.lastIndexOf(false) > opt.indexOf(true)) throw new Error('加練（optional）要放在所有主菜之後');
+    }
     console.log(`✓ ${key}  ${mmss(total)}  ${w.exercises.length} 動作 × ${w.rounds} 輪  ${menu.title}`);
   } catch (err) {
     bad++;

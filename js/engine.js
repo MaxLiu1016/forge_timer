@@ -10,6 +10,9 @@
  *   start, end   在整條時間軸上的起訖秒數
  * }
  */
+// 額外項目（加練）：菜單寫 optional: true；舊菜單只在名稱註明「（可略過）」，也認得
+export const isOptional = (ex) => ex.optional === true || /可略過|可跳過|選做|加練/.test(ex.name || '');
+
 export function buildTimeline(w) {
   const segs = [];
   let t = 0;
@@ -43,6 +46,7 @@ export function buildTimeline(w) {
         desc: ex.desc || '',
         weighted: !!ex.weighted,     // 有負重的動作，計時頁會給一格填公斤數
         kg: ex.kg ?? null,           // 菜單建議的重量（沒有就 null）
+        optional: isOptional(ex),    // 加練，不影響主菜算不算完成
         duration: Math.max(1, ex.workSec || 0),
         round: r,
         index: i + 1,
@@ -216,7 +220,10 @@ export class Engine extends EventTarget {
   /** 依時間戳重算 elapsed */
   _sync() {
     if (!this.running) return;
+    const from = this.elapsed;
     this.elapsed = Math.min(this.total, this._anchorElapsed + (performance.now() - this._anchor) / 1000);
+    // 計時真的往前走了多少（seek 跳過去的不會經過這裡），運動紀錄靠這個判斷有沒有實際在練
+    if (this.elapsed > from) this.emit('advance', { from, to: this.elapsed });
   }
 
   _tick() {

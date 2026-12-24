@@ -1,4 +1,4 @@
-// 負重紀錄自動同步：把整份紀錄寫進 GitHub repo 的一個分支，讓每天排菜單的 Claude 讀得到
+// 負重與運動紀錄自動同步：把整份紀錄寫進 GitHub repo 的一個分支，讓每天排菜單的 Claude 讀得到
 //
 // - 用 GitHub Contents API，直接從手機打 api.github.com（有 CORS），不需要後端
 // - token 是使用者自己建的 fine-grained token，只存在這台手機的 localStorage，
@@ -8,9 +8,15 @@
 
 const KEY = 'forge.sync.v1';
 const API = 'https://api.github.com';
-const FILE = 'logs/loads.json';
 
-const defaults = () => ({ token: '', repo: 'MaxLiu1016/forge_timer', branch: 'training-log', dirty: false, lastSync: '' });
+// 兩份紀錄各自一個檔，各自記有沒有還沒傳的變動
+const FILES = {
+  loads: { path: 'logs/loads.json', label: '負重紀錄' },
+  workouts: { path: 'logs/workouts.json', label: '運動紀錄' },
+};
+
+const defaults = () => ({ token: '', repo: 'MaxLiu1016/forge_timer', branch: 'training-log', dirty: false, dirtyWorkouts: false, lastSync: '' });
+const DIRTY = { loads: 'dirty', workouts: 'dirtyWorkouts' };
 
 function read() {
   try {
@@ -70,14 +76,14 @@ async function ensureBranch() {
   if (!made.ok && made.status !== 422) throw new Error(why('建立分支', made.status));
 }
 
-async function putFile(text) {
-  const url = `${repoPath()}/contents/${FILE}`;
+async function putFile({ path, label }, text) {
+  const url = `${repoPath()}/contents/${path}`;
   const cur = await gh(`${url}?ref=${encodeURIComponent(cfg.branch)}`);
   if (!cur.ok && cur.status !== 404) throw new Error(why('讀紀錄檔', cur.status));
   const res = await gh(url, {
     method: 'PUT',
     body: {
-      message: `log: 負重紀錄 ${new Date().toISOString().slice(0, 10)}`,
+      message: `log: ${label} ${new Date().toISOString().slice(0, 10)}`,
       content: b64(text),
       branch: cfg.branch,
       ...(cur.ok ? { sha: cur.data.sha } : {}),
@@ -88,19 +94,26 @@ async function putFile(text) {
 
 let timer = null;
 let running = false;
-let getText = () => '';
+const sources = {};
+const rev = { loads: 0, workouts: 0 };   // 每次變動加一，用來發現「上傳途中又有新紀錄」
+const pending = () => Object.keys(FILES).filter((k) => cfg[DIRTY[k]]);
+
+function schedule() {
+  clearTimeout(timer);
+  timer = setTimeout(() => sync.flush().catch(() => {}), 5000);
+}
 
 export const sync = {
   get configured() {
     return !!(cfg.token && cfg.repo && cfg.branch);
   },
   get settings() {
-    return { repo: cfg.repo, branch: cfg.branch, hasToken: !!cfg.token, lastSync: cfg.lastSync, dirty: cfg.dirty };
+    return { repo: cfg.repo, branch: cfg.branch, hasToken: !!cfg.token, lastSync: cfg.lastSync, dirty: pending().length > 0 };
   },
 
-  /** 告訴同步模組怎麼拿到要上傳的內容 */
-  source(fn) {
-    getText = fn;
+  /** 告訴同步模組怎麼拿到某一份紀錄的內容；fn 回 null 代表沒東西可傳 */
+  source(name, fn) {
+    sources[name] = fn;
   },
 
   /** 存設定並實際試寫一次；成功回 null，失敗回錯誤訊息 */
@@ -117,6 +130,7 @@ export const sync = {
       return null;
     } catch (err) {
       cfg = prev;
+      save();          // flush 途中可能已經存過新設定，存回原本的
       return err.message;
     }
   },
@@ -127,25 +141,30 @@ export const sync = {
   },
 
   /** 紀錄有變動：標記待同步，停手 5 秒後再傳，免得每改一格就 commit 一次 */
-  markDirty() {
-    cfg.dirty = true;
+  markDirty(name) {
+    cfg[DIRTY[name]] = true;
+    rev[name]++;
     save();
-    if (!this.configured) return;
-    clearTimeout(timer);
-    timer = setTimeout(() => this.flush().catch(() => {}), 5000);
+    if (this.configured) schedule();
   },
 
   /** 有待同步的就傳；force 時不管 dirty 都傳（設定時用來測試） */
   async flush(force = false) {
-    if (!this.configured || running || (!force && !cfg.dirty)) return;
+    if (!this.configured || running || (!force && !pending().length)) return;
     clearTimeout(timer);
     running = true;
     try {
       await ensureBranch();
-      await putFile(getText());
-      cfg.dirty = false;
+      for (const name of force ? Object.keys(FILES) : pending()) {
+        const sent = rev[name];
+        const text = sources[name]?.();
+        if (text) await putFile(FILES[name], text);
+        if (rev[name] === sent) cfg[DIRTY[name]] = false;
+        save();
+      }
       cfg.lastSync = new Date().toISOString();
       save();
+      if (pending().length) schedule();   // 上傳途中又記了新的，等一下再傳
     } finally {
       running = false;
     }

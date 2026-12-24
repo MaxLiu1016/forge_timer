@@ -6,8 +6,9 @@ import { initEditorUI } from './ui-editor.js';
 import { unlockAudio, applyVolume, sfx, canVibrate, canSpeak } from './feedback.js';
 import { initSortable } from './drag-sort.js';
 import { initMediaKeys, canMediaKeys } from './media-keys.js';
-import { DAILY_ID, dateKey, fetchMenu, menuToWorkout } from './daily-menu.js';
+import { DAILY_ID, dateKey, fetchMenu, menuToWorkout, shortLabel } from './daily-menu.js';
 import { loads } from './loads.js';
+import { workouts, trackWorkouts } from './workouts.js';
 import { sync } from './sync.js';
 
 const $ = (s) => document.querySelector(s);
@@ -46,6 +47,7 @@ applyTheme();
 // ---------- 引擎 ----------
 const engine = new Engine();
 engine.load(store.activeWorkout());
+trackWorkouts(engine);
 
 const timerUI = initTimerUI(engine, { onOpenWorkouts: openWorkoutSheet });
 
@@ -73,7 +75,7 @@ function go(view) {
   $$('.tab').forEach((t) => t.classList.toggle('is-active', t.dataset.view === view));
   if (view === 'edit') editorUI.render();
   if (view === 'timer') timerUI.render();
-  if (view === 'settings') { showVersion(); renderLoadHistory(); renderSyncForm(); }
+  if (view === 'settings') { showVersion(); renderWorkoutHistory(); renderLoadHistory(); renderSyncForm(); }
   location.hash = view;
 }
 $$('.tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.view)));
@@ -205,6 +207,29 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') syncDailyMenu().finally(refreshDailySlot);
 });
 
+// ---------- 運動紀錄 ----------
+function renderWorkoutHistory() {
+  const list = workouts.list();
+  $('#workout-count').textContent = `本週 ${workouts.weekCount()} 次`;
+  const box = $('#workout-history');
+  box.innerHTML = '';
+  if (!list.length) {
+    box.innerHTML = '<p class="muted small">還沒有紀錄。</p>';
+    return;
+  }
+  list.slice(0, 10).forEach((e) => {
+    const item = document.createElement('div');
+    item.className = 'lh-item';
+    item.innerHTML = '<div class="lh-name"></div><div class="lh-vals"></div>';
+    // 每日菜單的名稱已經帶日期，拿掉「今日菜單 12/28（一） · 」免得重複
+    const name = e.name.replace(/^今日菜單 \S+( · )?/, '') || '今日菜單';
+    item.querySelector('.lh-name').textContent = `${shortLabel(e.date)} ${name}`;
+    item.querySelector('.lh-vals').textContent =
+      `${e.min} 分鐘` + (e.addon?.sets ? ` · 加練 ${e.addon.sets}/${e.addon.of} 組` : '');
+    box.appendChild(item);
+  });
+}
+
 // ---------- 負重紀錄 ----------
 function renderLoadHistory() {
   const box = $('#load-history');
@@ -227,10 +252,17 @@ function renderLoadHistory() {
 }
 
 // ---------- 自動同步 ----------
-sync.source(() => loads.exportText());
+sync.source('loads', () => loads.exportText());
+sync.source('workouts', () => workouts.exportText());
 loads.onChange(() => {
-  sync.markDirty();
+  sync.markDirty('loads');
   renderSyncStatus();
+});
+workouts.onChange(({ isNew }) => {
+  sync.markDirty('workouts');
+  renderSyncStatus();
+  renderWorkoutHistory();
+  if (isNew) toast('主菜完成，已記一次運動');
 });
 
 function renderSyncStatus() {
@@ -261,7 +293,7 @@ $('#btn-sync-save').addEventListener('click', async () => {
   });
   btn.disabled = false;
   renderSyncForm();
-  toast(err ? `沒成功：${err}` : '設定好了，之後填的重量會自動同步');
+  toast(err ? `沒成功：${err}` : '設定好了，之後的紀錄會自動同步');
 });
 $('#btn-sync-now').addEventListener('click', async () => {
   if (!sync.configured) { toast('先貼上 token 並按「儲存並測試」'); return; }
@@ -280,11 +312,11 @@ $('#btn-sync-clear').addEventListener('click', () => {
   toast('已移除 token');
 });
 
-// 開 App 時把上次沒傳成功的補傳；切到背景時也趁機傳
-sync.flush().catch(() => {}).finally(renderSyncStatus);
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') sync.flush().catch(() => {});
-});
+// 開 App 時把上次沒傳成功的補傳；切換前景背景、網路恢復時也趁機傳
+const flushPending = () => sync.flush().catch(() => {}).finally(renderSyncStatus);
+flushPending();
+document.addEventListener('visibilitychange', flushPending);
+window.addEventListener('online', flushPending);
 
 $('#btn-copy-loads').addEventListener('click', async () => {
   const text = loads.exportText();

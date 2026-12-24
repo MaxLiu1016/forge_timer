@@ -1,6 +1,6 @@
 // Service Worker：預先快取整個 App shell，離線可用
 // 改版時把 VERSION 加一，舊快取會自動清掉
-const VERSION = 'v22';
+const VERSION = 'v23';
 const CACHE = `forge-${VERSION}`;
 
 const ASSETS = [
@@ -18,6 +18,7 @@ const ASSETS = [
   './js/ui-editor.js',
   './js/daily-menu.js',
   './js/loads.js',
+  './js/workouts.js',
   './js/sync.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -29,7 +30,7 @@ const ASSETS = [
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => c.addAll(ASSETS))
+      .then((c) => c.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' }))))   // 跳過 HTTP 快取，免得新舊檔混在一起
       .then(() => self.skipWaiting())
   );
 });
