@@ -47,6 +47,40 @@ function defaultData() {
   };
 }
 
+// 後來才加進 App 的固定課表。手機上早就有資料，光寫在 defaultData 不會出現，
+// 所以開 App 時補進清單最後面。補過的 id 記在 data.seeded，只補一次：
+// 之後改名、改內容或刪掉都不會再動它，每日菜單（w_daily）也不會碰到它。
+const HOME_ID = 'w_home10';
+const FIXED = {
+  [HOME_ID]: () => ({
+    id: HOME_ID,
+    name: '居家 10 分鐘',
+    prepareSec: 15,
+    rounds: 3,
+    roundRestSec: 60,
+    skipLastRest: true,
+    exercises: [
+      { id: uid(), name: '伏地挺身', desc: '身體成一直線，胸口貼近地面', workSec: 30, restSec: 15 },
+      { id: uid(), name: '彈力帶左右拉開', desc: '手臂伸直，拉到帶子碰胸口，慢慢放回', workSec: 30, restSec: 15 },
+      // 左右分成兩段、中間不休息，換腳時才會有提示音
+      { id: uid(), name: '臀帶側開（左腳）', desc: '臀帶套膝上，扶牆，左腳往旁邊開', workSec: 15, restSec: 0 },
+      { id: uid(), name: '臀帶側開（右腳）', desc: '換右腳開，左膝微彎，身體不歪', workSec: 15, restSec: 0 },
+    ],
+  }),
+};
+
+/** 把還沒補過的固定課表加到最後面；有補才回 true。不動其他課表、順序和使用中的那份 */
+function addFixed(data) {
+  const seeded = Array.isArray(data.seeded) ? data.seeded : [];
+  const missing = Object.keys(FIXED).filter((id) => !seeded.includes(id));
+  if (!missing.length) return false;
+  missing.forEach((id) => {
+    if (!data.workouts.some((w) => w.id === id)) data.workouts.push(FIXED[id]());
+  });
+  data.seeded = [...seeded, ...missing];
+  return true;
+}
+
 function defaultPrefs() {
   return {
     sound: true,        // 嗶聲提示
@@ -166,17 +200,29 @@ export const store = {
   importJSON(text) {
     const parsed = JSON.parse(text);
     if (!parsed?.data?.workouts?.length) throw new Error('格式不符：找不到 workouts');
-    this.data = { ...defaultData(), ...parsed.data };
+    const data = { ...defaultData(), ...parsed.data };
+    // 舊的匯出檔還沒有固定課表：照這台手機現在的樣子，有就留著，刪掉了就不加回來
+    if (!data.seeded) {
+      data.seeded = this.data.seeded;
+      const kept = this.data.workouts.filter((w) => FIXED[w.id] && !data.workouts.some((x) => x.id === w.id));
+      data.workouts = [...data.workouts, ...kept];
+    }
+    this.data = data;
     if (parsed.prefs) this.prefs = { ...defaultPrefs(), ...parsed.prefs };
     this.saveData();
     this.savePrefs();
   },
   resetAll() {
     this.data = defaultData();
+    addFixed(this.data);
     this.prefs = defaultPrefs();
     this.saveData();
     this.savePrefs();
   },
 };
+
+if (addFixed(store.data)) {
+  try { store.saveData(); } catch { /* 存不進去就先留在記憶體，下次開 App 再補 */ }
+}
 
 export { uid };
