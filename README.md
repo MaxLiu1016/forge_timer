@@ -52,7 +52,7 @@ node serve.mjs          # 或 npm start
 **每日菜單**
 - 開 App 時自動讀 `menus/<今天>.json`，放進「今日菜單」課表並切過去；沒有檔就照舊
 - 菜單可以由排程每天寫進 repo，格式與規則見 [`menus/README.md`](menus/README.md)
-- `npm run menu:check` 檢查菜單格式與總長（上限 30 分鐘）
+- `npm run menu:check` 檢查菜單格式與總長（平日上限 30 分鐘；週日 90 分鐘，主菜要在 75 分鐘內）
 
 **負重紀錄**
 - 有負重的動作（菜單裡 `weighted: true`），計時頁下方會出現一格公斤數，預填上次記的重量或菜單建議

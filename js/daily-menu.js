@@ -4,7 +4,12 @@
 // 這個模組不碰 DOM，也不碰 localStorage，所以 Node 端的 tools/validate-menu.mjs 可以共用同一套檢查。
 
 export const DAILY_ID = 'w_daily';
-export const MAX_TOTAL_SEC = 30 * 60; // 午休 30 分鐘，整份菜單（含準備、休息）不能超過
+
+// 每份菜單的上限，看日期是星期幾：
+//   平日是午休 30 分鐘；週日上健身房，整份 90 分鐘，其中主菜要在 75 分鐘內做完，之後的都是加練。
+// 時間都含準備和休息。步驟數在 normalizeMenu 檢查，時間由 tools/validate-menu.mjs 檢查。
+const LIMITS = { totalSec: 30 * 60, mainSec: 30 * 60, steps: 30 };
+const SUNDAY_LIMITS = { totalSec: 90 * 60, mainSec: 75 * 60, steps: 60 };
 
 const WEEKDAY = ['日', '一', '二', '三', '四', '五', '六'];
 
@@ -14,12 +19,19 @@ export function dateKey(d = new Date()) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+const weekdayOf = (key) => {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d).getDay();
+};
+
 /** 'YYYY-MM-DD' → '12/22（一）' */
 export function shortLabel(key) {
-  const [y, m, d] = key.split('-').map(Number);
-  const wd = new Date(y, m - 1, d).getDay();
-  return `${m}/${d}（${WEEKDAY[wd]}）`;
+  const [, m, d] = key.split('-').map(Number);
+  return `${m}/${d}（${WEEKDAY[weekdayOf(key)]}）`;
 }
+
+/** 'YYYY-MM-DD' → 那天菜單的上限 { totalSec, mainSec, steps } */
+export const limitsFor = (key) => (weekdayOf(key) === 0 ? SUNDAY_LIMITS : LIMITS);
 
 const int = (v, min, max, name) => {
   const n = Number(v);
@@ -58,7 +70,10 @@ export function normalizeMenu(raw, { expectDate } = {}) {
   const w = raw.workout;
   if (!w || typeof w !== 'object') throw new Error('缺少 workout');
   if (!Array.isArray(w.exercises) || !w.exercises.length) throw new Error('workout.exercises 至少要一個動作');
-  if (w.exercises.length > 30) throw new Error('workout.exercises 最多 30 個動作');
+  const { steps } = limitsFor(date);
+  if (w.exercises.length > steps) {
+    throw new Error(`workout.exercises 最多 ${steps} 個動作（收到 ${w.exercises.length} 個）`);
+  }
 
   return {
     date,
