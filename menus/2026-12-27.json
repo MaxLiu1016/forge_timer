@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-27",
+  "title": "健身房：硬舉 + 臥推 + 下拉 + 雪橇",
+  "workout": {
+    "prepareSec": 15,
+    "rounds": 1,
+    "roundRestSec": 0,
+    "skipLastRest": true,
+    "exercises": [
+      {
+        "name": "飛輪熱身",
+        "desc": "座椅略高、低阻力輕鬆踩",
+        "workSec": 300,
+        "restSec": 30
+      },
+      {
+        "name": "六角槓空槓髖鉸鏈",
+        "desc": "臀往後推，膝蓋微彎",
+        "workSec": 45,
+        "restSec": 30
+      },
+      {
+        "name": "六角槓硬舉暖身",
+        "desc": "左右各10，不含槓",
+        "workSec": 45,
+        "restSec": 90,
+        "weighted": true,
+        "kg": 20
+      },
+      {
+        "name": "六角槓硬舉",
+        "desc": "左右各20，不含槓，高把手",
+        "workSec": 45,
+        "restSec": 120,
+        "weighted": true,
+        "kg": 40
+      },
+      {
+        "name": "六角槓硬舉",
+        "desc": "左右各20，不含槓，高把手",
+        "workSec": 45,
+        "restSec": 120,
+        "weighted": true,
+        "kg": 40
+      },
+      {
+        "name": "六角槓硬舉",
+        "desc": "左右各20，不含槓，高把手",
+        "workSec": 45,
+        "restSec": 120,
+        "weighted": true,
+        "kg": 40
+      },
+      {
+        "name": "六角槓硬舉",
+        "desc": "左右各20，不含槓，高把手",
+        "workSec": 45,
+        "restSec": 120,
+        "weighted": true,
+        "kg": 40
+      },
+      {
+        "name": "六角槓硬舉",
+        "desc": "左右各20，不含槓，高把手",
+        "workSec": 45,
+        "restSec": 180,
+        "weighted": true,
+        "kg": 40
+      },
+      {
+        "name": "啞鈴臥推",
+        "desc": "每手10，留2下不力竭",
+        "workSec": 45,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 10
+      },
+      {
+        "name": "單腳提踵",
+        "desc": "扶椅，約20秒換腳，慢放",
+        "workSec": 45,
+        "restSec": 120,
+        "weighted": true,
+        "kg": 18
+      },
+      {
+        "name": "啞鈴臥推",
+        "desc": "每手10，留2下不力竭",
+        "workSec": 45,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 10
+      },
+      {
+        "name": "單腳提踵",
+        "desc": "扶椅，約20秒換腳，慢放",
+        "workSec": 45,
+        "restSec": 120,
+        "weighted": true,
+        "kg": 18
+      },
+      {
+        "name": "啞鈴臥推",
+        "desc": "每手10，留2下不力竭",
+        "workSec": 45,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 10
+      },
+      {
+        "name": "單腳提踵",
+        "desc": "扶椅，約20秒換腳，慢放",
+        "workSec": 45,
+        "restSec": 120,
+        "weighted": true,
+        "kg": 18
+      },
+      {
+        "name": "啞鈴臥推",
+        "desc": "每手10，留2下不力竭",
+        "workSec": 45,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 10
+      },
+      {
+        "name": "單腳提踵",
+        "desc": "扶椅，約20秒換腳，慢放",
+        "workSec": 45,
+        "restSec": 180,
+        "weighted": true,
+        "kg": 18
+      },
+      {
+        "name": "滑輪下拉機",
+        "desc": "拉到鎖骨，留2下",
+        "workSec": 45,
+        "restSec": 90,
+        "weighted": true,
+        "kg": 25
+      },
+      {
+        "name": "滑輪下拉機",
+        "desc": "拉到鎖骨，留2下",
+        "workSec": 45,
+        "restSec": 90,
+        "weighted": true,
+        "kg": 25
+      },
+      {
+        "name": "滑輪下拉機",
+        "desc": "拉到鎖骨，留2下",
+        "workSec": 45,
+        "restSec": 90,
+        "weighted": true,
+        "kg": 25
+      },
+      {
+        "name": "滑輪下拉機",
+        "desc": "拉到鎖骨，留2下",
+        "workSec": 45,
+        "restSec": 180,
+        "weighted": true,
+        "kg": 25
+      },
+      {
+        "name": "推雪橇",
+        "desc": "加20公斤片，小步推",
+        "workSec": 20,
+        "restSec": 70,
+        "weighted": true,
+        "kg": 20
+      },
+      {
+        "name": "推雪橇",
+        "desc": "加20公斤片，小步推",
+        "workSec": 20,
+        "restSec": 70,
+        "weighted": true,
+        "kg": 20
+      },
+      {
+        "name": "推雪橇",
+        "desc": "加20公斤片，小步推",
+        "workSec": 20,
+        "restSec": 70,
+        "weighted": true,
+        "kg": 20
+      },
+      {
+        "name": "推雪橇",
+        "desc": "加20公斤片，小步推",
+        "workSec": 20,
+        "restSec": 70,
+        "weighted": true,
+        "kg": 20
+      },
+      {
+        "name": "推雪橇",
+        "desc": "加20公斤片，小步推",
+        "workSec": 20,
+        "restSec": 70,
+        "weighted": true,
+        "kg": 20
+      },
+      {
+        "name": "推雪橇",
+        "desc": "加20公斤片，小步推",
+        "workSec": 20,
+        "restSec": 70,
+        "weighted": true,
+        "kg": 20
+      },
+      {
+        "name": "推雪橇",
+        "desc": "加20公斤片，小步推",
+        "workSec": 20,
+        "restSec": 70,
+        "weighted": true,
+        "kg": 20
+      },
+      {
+        "name": "推雪橇",
+        "desc": "加20公斤片，小步推",
+        "workSec": 20,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 20
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "草皮區，身體一直線",
+        "workSec": 45,
+        "restSec": 45
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "草皮區，身體一直線",
+        "workSec": 45,
+        "restSec": 45
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "草皮區，身體一直線",
+        "workSec": 45,
+        "restSec": 60
+      },
+      {
+        "name": "腿後勾機（可略過）",
+        "desc": "輕重量，留2-3下",
+        "workSec": 45,
+        "restSec": 75,
+        "weighted": true,
+        "optional": true
+      },
+      {
+        "name": "腿後勾機（可略過）",
+        "desc": "輕重量，留2-3下",
+        "workSec": 45,
+        "restSec": 75,
+        "weighted": true,
+        "optional": true
+      },
+      {
+        "name": "腿後勾機（可略過）",
+        "desc": "輕重量，留2-3下",
+        "workSec": 45,
+        "restSec": 75,
+        "weighted": true,
+        "optional": true
+      },
+      {
+        "name": "腿後勾機（可略過）",
+        "desc": "輕重量，留2-3下",
+        "workSec": 45,
+        "restSec": 75,
+        "weighted": true,
+        "optional": true
+      },
+      {
+        "name": "飛輪緩和（可略過）",
+        "desc": "低阻力輕鬆踩",
+        "workSec": 300,
+        "restSec": 0,
+        "optional": true
+      }
+    ]
+  }
+}
