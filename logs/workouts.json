@@ -1,7 +1,7 @@
 {
   "app": "forge_timer",
   "kind": "workouts",
-  "exportedAt": "2026-12-28T04:37:54.425Z",
+  "exportedAt": "2026-12-28T04:39:10.183Z",
   "log": {
     "2026-12-28": [
       {
@@ -11,7 +11,7 @@
         "min": 23,
         "pct": 100,
         "addon": {
-          "sets": 1,
+          "sets": 2,
           "of": 4
         }
       }
