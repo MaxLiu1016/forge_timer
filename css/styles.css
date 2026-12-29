@@ -157,6 +157,17 @@ html.is-standalone .app { position: fixed; inset: 0; height: auto; }
 .chip .ico { width: 16px; height: 16px; }
 .chip-btn { cursor: pointer; }
 .chip-btn:active { transform: scale(.97); }
+/* 按鈕看起來小小的，手指碰得到的範圍還是 44px */
+.top-btn {
+  flex: none;
+  width: 44px; height: 44px;
+  margin-right: -8px;
+  display: grid; place-items: center;
+  background: none; border: 0;
+  color: var(--text);
+  cursor: pointer;
+}
+#round-pill { margin-left: auto; padding-inline: 4px; }
 .chip-ghost { background: transparent; color: var(--muted); border-color: transparent; }
 
 /* ============ 計時主舞台 ============ */
@@ -167,7 +178,6 @@ html.is-standalone .app { position: fixed; inset: 0; height: auto; }
   justify-content: center;
   gap: 14px;
   min-height: 0;
-  cursor: pointer;
 }
 
 .ring-wrap {
@@ -264,6 +274,7 @@ body.is-urgent .big-time { animation: pulse .95s ease-in-out infinite; color: va
 #load-input {
   flex: 0 0 auto; width: 5.5em;
   font-size: 16px; padding: 6px 10px;
+  min-height: 44px;
   text-align: right;
 }
 .load-unit { flex: 0 0 auto; font-size: 13px; color: var(--muted); }
@@ -303,12 +314,12 @@ body.is-urgent .big-time { animation: pulse .95s ease-in-out infinite; color: va
 .controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 0 4px;
+  gap: 18px;
+  padding: 6px 0 14px;   /* 下面留白，才不會按到分頁列 */
 }
 .ctl {
-  width: 52px; height: 52px;
+  flex: none;
+  width: 60px; height: 60px;
   border-radius: 50%;
   display: grid; place-items: center;
   background: var(--card);
@@ -318,8 +329,13 @@ body.is-urgent .big-time { animation: pulse .95s ease-in-out infinite; color: va
   transition: transform .1s ease, background .2s ease;
 }
 .ctl:active { transform: scale(.92); }
+.ctl-main:active { transform: scale(.97); }
 .ctl-main {
-  width: 76px; height: 76px;
+  flex: 1 1 auto;
+  height: 72px;
+  border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font: inherit; font-size: 20px; font-weight: 800; letter-spacing: .08em;
   background: var(--accent);
   border-color: transparent;
   color: var(--accent-ink);
@@ -600,20 +616,8 @@ body.is-sorting .sheet-body { overscroll-behavior: contain; }
 .tab.is-active { color: var(--accent); }
 .tab:active { transform: scale(.95); }
 
-/* 開始計時後把分頁列收窄、文字收掉，高度全部讓給圓環。
-   改的是 --tabbar-h 本身，所以 toast 的定位會跟著一起收。 */
-.tabbar { transition: height .28s cubic-bezier(.2,.9,.3,1); }
-.tab { transition: color .18s ease, gap .28s ease; }
-.tab .ico { transition: width .28s ease, height .28s ease; }
-.tab span {
-  max-height: 1.4em;
-  overflow: hidden;
-  transition: opacity .16s ease, max-height .28s ease;
-}
-body.is-running { --tabbar-h: 40px; }
-body.is-running .tab { gap: 0; }
-body.is-running .tab span { opacity: 0; max-height: 0; }
-body.is-running .tab .ico { width: 20px; height: 20px; }
+/* 計時中分頁列不要變高變矮：它一動，上面整排按鈕就跟著上下跳，
+   開始和暫停的按鈕位置不一樣，手指照原位按下去就歪了。 */
 
 /* ============ 底部彈出 ============ */
 .sheet { position: fixed; inset: 0; z-index: 50; }
@@ -644,6 +648,7 @@ body.is-running .tab .ico { width: 20px; height: 20px; }
   margin: 4px auto 10px;
 }
 .sheet-title { font-size: 16px; margin: 0 0 10px; font-weight: 700; }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .sheet-body { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
 
 .row-item {
@@ -702,9 +707,12 @@ body.is-running .tab .ico { width: 20px; height: 20px; }
   border-radius: 999px;
   box-shadow: 0 10px 30px rgba(0,0,0,.4);
   animation: toastin .22s ease;
+  pointer-events: none;   /* 只是提示，不要擋住底下的按鈕 */
   max-width: 88vw;
   text-align: center;
 }
+/* 計時頁的提示往上移，不要蓋在暫停鍵上 */
+body:has(#view-timer.is-active) .toast { bottom: calc(var(--tabbar-h) + var(--safe-b) + 112px); }
 @keyframes toastin { from { opacity: 0; transform: translate(-50%, 10px); } }
 
 /* 矮螢幕收一下：縮圓環、描述壓成一行，但不要整段藏掉 */
@@ -718,8 +726,9 @@ body.is-running .tab .ico { width: 20px; height: 20px; }
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .ctl { width: 46px; height: 46px; }
-  .ctl-main { width: 66px; height: 66px; }
+  .ctl { width: 54px; height: 54px; }
+  .ctl-main { width: auto; height: 62px; }
+  .controls { padding: 4px 0 10px; }
   .stage { gap: 10px; }
 }
 
@@ -758,8 +767,8 @@ body.is-running .tab .ico { width: 20px; height: 20px; }
   /* 右欄已經有總進度了，橫放的高度不夠再擺一條「接下來」 */
   .next-up { display: none; }
 
-  .ctl { width: 44px; height: 44px; }
-  .ctl-main { width: 60px; height: 60px; }
+  .ctl { width: 50px; height: 50px; }
+  .ctl-main { width: auto; height: 58px; }
   .ctl-main .ico { width: 26px; height: 26px; }
 
   /* 分頁列改成圖示與文字並排，同樣的資訊少吃一半高度 */

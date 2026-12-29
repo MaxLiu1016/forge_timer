@@ -30,6 +30,9 @@
         <svg viewBox="0 0 24 24" class="ico"><path d="M7 10l5 5 5-5"/></svg>
       </button>
       <div class="chip chip-ghost" id="round-pill">—</div>
+      <button class="top-btn" id="btn-list" aria-label="流程總覽">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+      </button>
     </header>
 
     <div class="stage" id="stage">
@@ -55,8 +58,9 @@
 
     <div class="totals">
       <div class="load-row" id="load-row" hidden>
-        <label class="load-label" for="load-input" id="load-label">負重</label>
-        <input type="number" id="load-input" inputmode="decimal" step="0.5" min="0" max="500" placeholder="—">
+        <!-- 不用 <label for>：名稱佔了半個螢幕寬，碰到就跳出鍵盤 -->
+        <span class="load-label" id="load-label">負重</span>
+        <input type="number" id="load-input" aria-labelledby="load-label" inputmode="decimal" step="0.5" min="0" max="500" placeholder="—">
         <span class="load-unit">kg</span>
       </div>
       <div class="totals-row">
@@ -70,22 +74,18 @@
       </div>
     </div>
 
+    <!-- 只放三顆：暫停鍵做大、離左右兩顆遠一點。流程總覽在右上角，重設收在總覽裡 -->
     <div class="controls">
-      <button class="ctl" id="btn-reset" aria-label="重設">
-        <svg viewBox="0 0 24 24" class="ico"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
-      </button>
       <button class="ctl" id="btn-prev" aria-label="上一段">
         <svg viewBox="0 0 24 24" class="ico"><path d="M18 5v14L8 12l10-7zM6 5v14"/></svg>
       </button>
-      <button class="ctl ctl-main" id="btn-play" aria-label="開始或暫停">
+      <button class="ctl ctl-main" id="btn-play">
         <svg viewBox="0 0 24 24" class="ico ico-play"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
         <svg viewBox="0 0 24 24" class="ico ico-pause"><path d="M9 5v14M15 5v14"/></svg>
+        <span id="play-label">開始</span>
       </button>
       <button class="ctl" id="btn-next" aria-label="下一段">
         <svg viewBox="0 0 24 24" class="ico"><path d="M6 5v14l10-7L6 5zM18 5v14"/></svg>
-      </button>
-      <button class="ctl" id="btn-list" aria-label="流程總覽">
-        <svg viewBox="0 0 24 24" class="ico"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
       </button>
     </div>
   </section>
@@ -254,7 +254,10 @@
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet-panel">
     <div class="sheet-grip"></div>
-    <h2 class="sheet-title">流程總覽</h2>
+    <div class="sheet-head">
+      <h2 class="sheet-title">流程總覽</h2>
+      <button class="btn btn-sm" id="btn-reset">從頭開始</button>
+    </div>
     <div class="sheet-body" id="timeline-list"></div>
   </div>
 </div>

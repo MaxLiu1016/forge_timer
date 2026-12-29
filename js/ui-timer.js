@@ -32,7 +32,7 @@ function bigTime(sec) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-export function initTimerUI(engine, { onOpenWorkouts }) {
+export function initTimerUI(engine, { onOpenWorkouts, toast }) {
   const el = {
     body: document.body,
     name: $('#workout-name'),
@@ -50,6 +50,7 @@ export function initTimerUI(engine, { onOpenWorkouts }) {
     tFill: $('#total-fill'),
     segCount: $('#seg-count'),
     stage: $('#stage'),
+    playLabel: $('#play-label'),
     tlList: $('#timeline-list'),
     loadRow: $('#load-row'),
     loadLabel: $('#load-label'),
@@ -59,23 +60,35 @@ export function initTimerUI(engine, { onOpenWorkouts }) {
   el.ring.style.strokeDasharray = CIRC;
 
   // ---- 事件綁定 ----
+  // 開始和暫停只有下面這顆大按鈕。手滑連點兩下只算一下，不然剛開始就又停住
+  const DOUBLE_TAP_MS = 350;
+  let lastPlayTap = -Infinity;
   $('#btn-play').addEventListener('click', () => {
     unlockAudio();
+    const now = performance.now();
+    if (now - lastPlayTap < DOUBLE_TAP_MS) return;
+    lastPlayTap = now;
     engine.toggle();
   });
+  // 重設會丟掉進度，所以收在流程總覽裡，不跟暫停鍵排在一起
   $('#btn-reset').addEventListener('click', () => {
     engine.reset();
+    closeSheets();
     buzz(15);
   });
   $('#btn-prev').addEventListener('click', () => { unlockAudio(); engine.prev(); buzz(10); });
   $('#btn-next').addEventListener('click', () => { unlockAudio(); engine.next(); buzz(10); });
   $('#workout-switch').addEventListener('click', onOpenWorkouts);
 
-  // 點畫面中央就能暫停／繼續（運動中手忙，別逼人瞄準小按鈕）
+  // 點圓環不會暫停。這塊佔了半個螢幕，以前一碰就停：擦到汗、拿手機、
+  // 填完公斤數點旁邊收鍵盤都會中。只提示大按鈕在哪，免得習慣點圓環的人以為壞了。
   el.stage.addEventListener('click', () => {
-    unlockAudio();
-    engine.toggle();
-    buzz(8);
+    if (document.activeElement === el.loadInput) return;   // 這一下是要收鍵盤
+    toast(`${engine.running ? '暫停' : '開始'}請按下面的大按鈕`);
+  });
+  // 填完公斤數，點其他任何地方就收鍵盤（iOS 點空白處不會自己收）
+  $('#view-timer').addEventListener('click', (e) => {
+    if (e.target !== el.loadInput && document.activeElement === el.loadInput) el.loadInput.blur();
   });
 
   // 空白鍵播放暫停、左右鍵切換段落（桌機投影用）
@@ -247,6 +260,8 @@ export function initTimerUI(engine, { onOpenWorkouts }) {
     const w = engine.workout;
     if (!w) return;
     el.name.textContent = w.name;
+    el.playLabel.textContent = engine.running ? '暫停'
+      : engine.elapsed > 0 && !engine.finished ? '繼續' : '開始';
     el.tAll.textContent = fmt(engine.total);
 
     if (!cur) return;

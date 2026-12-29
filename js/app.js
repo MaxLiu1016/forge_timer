@@ -49,7 +49,7 @@ const engine = new Engine();
 engine.load(store.activeWorkout());
 trackWorkouts(engine);
 
-const timerUI = initTimerUI(engine, { onOpenWorkouts: openWorkoutSheet });
+const timerUI = initTimerUI(engine, { onOpenWorkouts: openWorkoutSheet, toast });
 
 // 耳機按鍵。拿音訊焦點一定要在使用者手勢裡，所以掛在第一次觸控上；
 // 已經接手過就直接 return，重複觸發不花成本。
@@ -501,13 +501,21 @@ if ('serviceWorker' in navigator && !location.search.includes('nosw')) {
   // 已經有 controller 才掛這個監聽：代表這次不是第一次安裝，
   // 而是有新版 SW 搶下控制權（sw.js 裡有 skipWaiting + claim）。
   // 重載一次讓畫面吃到新的 CSS/JS，使用者才不用「關掉再開兩次」。
+  // 練到一半不能重載，進度會整個不見：等回到開頭、還沒按開始的時候再換；
+  // 一直沒等到也沒關係，下次開 App 就是新版。
   if (navigator.serviceWorker.controller) {
+    let waiting = false;
     let reloading = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (reloading) return;
+    const reloadIfIdle = () => {
+      if (!waiting || reloading || engine.running || engine.elapsed > 0) return;
       reloading = true;
       location.reload();
+    };
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      waiting = true;
+      reloadIfIdle();
     });
+    engine.addEventListener('state', reloadIfIdle);
   }
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').catch(() => {});
