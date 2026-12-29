@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "title": "護膝 + 拉 + 核心",
+  "title": "護膝 + 拉 + 肩推",
   "workout": {
     "prepareSec": 15,
     "rounds": 1,
@@ -28,10 +28,12 @@
         "kg": 12
       },
       {
-        "name": "反向捲腹",
-        "desc": "下腹捲起屁股，慢放不甩腿",
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 9
       },
       {
         "name": "淺靠牆蹲",
@@ -48,10 +50,12 @@
         "kg": 12
       },
       {
-        "name": "反向捲腹",
-        "desc": "下腹捲起屁股，慢放不甩腿",
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 9
       },
       {
         "name": "淺靠牆蹲",
@@ -68,10 +72,12 @@
         "kg": 12
       },
       {
-        "name": "反向捲腹",
-        "desc": "下腹捲起屁股，慢放不甩腿",
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 9
       },
       {
         "name": "淺靠牆蹲",
@@ -88,10 +94,12 @@
         "kg": 12
       },
       {
-        "name": "反向捲腹",
-        "desc": "下腹捲起屁股，慢放不甩腿",
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 9
       },
       {
         "name": "淺靠牆蹲",
@@ -108,10 +116,12 @@
         "kg": 12
       },
       {
-        "name": "反向捲腹",
-        "desc": "下腹捲起屁股，慢放不甩腿",
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 9
       },
       {
         "name": "淺靠牆蹲",
@@ -128,10 +138,12 @@
         "kg": 12
       },
       {
-        "name": "反向捲腹",
-        "desc": "下腹捲起屁股，慢放不甩腿",
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 9
       },
       {
         "name": "淺靠牆蹲",
@@ -148,10 +160,12 @@
         "kg": 12
       },
       {
-        "name": "反向捲腹",
-        "desc": "下腹捲起屁股，慢放不甩腿",
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
         "workSec": 30,
-        "restSec": 60
+        "restSec": 60,
+        "weighted": true,
+        "kg": 9
       },
       {
         "name": "單腳提踵（可略過）",
