@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-29",
+  "title": "護膝 + 拉 + 核心",
+  "workout": {
+    "prepareSec": 15,
+    "rounds": 1,
+    "roundRestSec": 0,
+    "skipLastRest": true,
+    "exercises": [
+      {
+        "name": "飛輪熱身",
+        "desc": "座椅調高、低阻力輕鬆踩",
+        "workSec": 180,
+        "restSec": 30
+      },
+      {
+        "name": "淺靠牆蹲",
+        "desc": "膝彎 45 度內，膝蓋痛就再淺",
+        "workSec": 30,
+        "restSec": 15
+      },
+      {
+        "name": "單臂啞鈴划船",
+        "desc": "手肘拉向腰側，左右各 15 秒",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 12
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "淺靠牆蹲",
+        "desc": "膝彎 45 度內，膝蓋痛就再淺",
+        "workSec": 30,
+        "restSec": 15
+      },
+      {
+        "name": "單臂啞鈴划船",
+        "desc": "手肘拉向腰側，左右各 15 秒",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 12
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "淺靠牆蹲",
+        "desc": "膝彎 45 度內，膝蓋痛就再淺",
+        "workSec": 30,
+        "restSec": 15
+      },
+      {
+        "name": "單臂啞鈴划船",
+        "desc": "手肘拉向腰側，左右各 15 秒",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 12
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "淺靠牆蹲",
+        "desc": "膝彎 45 度內，膝蓋痛就再淺",
+        "workSec": 30,
+        "restSec": 15
+      },
+      {
+        "name": "單臂啞鈴划船",
+        "desc": "手肘拉向腰側，左右各 15 秒",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 12
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "淺靠牆蹲",
+        "desc": "膝彎 45 度內，膝蓋痛就再淺",
+        "workSec": 30,
+        "restSec": 15
+      },
+      {
+        "name": "單臂啞鈴划船",
+        "desc": "手肘拉向腰側，左右各 15 秒",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 12
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "淺靠牆蹲",
+        "desc": "膝彎 45 度內，膝蓋痛就再淺",
+        "workSec": 30,
+        "restSec": 15
+      },
+      {
+        "name": "單臂啞鈴划船",
+        "desc": "手肘拉向腰側，左右各 15 秒",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 12
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "淺靠牆蹲",
+        "desc": "膝彎 45 度內，膝蓋痛就再淺",
+        "workSec": 30,
+        "restSec": 15
+      },
+      {
+        "name": "單臂啞鈴划船",
+        "desc": "手肘拉向腰側，左右各 15 秒",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 12
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "單腳提踵（可略過）",
+        "desc": "徒手扶牆，快上慢下，左右各15秒",
+        "workSec": 30,
+        "restSec": 30,
+        "optional": true
+      },
+      {
+        "name": "單腳提踵（可略過）",
+        "desc": "徒手扶牆，快上慢下，左右各15秒",
+        "workSec": 30,
+        "restSec": 30,
+        "optional": true
+      },
+      {
+        "name": "單腳提踵（可略過）",
+        "desc": "徒手扶牆，快上慢下，左右各15秒",
+        "workSec": 30,
+        "restSec": 30,
+        "optional": true
+      },
+      {
+        "name": "單腳提踵（可略過）",
+        "desc": "徒手扶牆，快上慢下，左右各15秒",
+        "workSec": 30,
+        "restSec": 30,
+        "optional": true
+      }
+    ]
+  }
+}
