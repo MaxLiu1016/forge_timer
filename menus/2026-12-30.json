@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-30",
+  "title": "飛輪有氧 Zone 2",
+  "workout": {
+    "prepareSec": 15,
+    "rounds": 1,
+    "roundRestSec": 0,
+    "skipLastRest": true,
+    "exercises": [
+      {
+        "name": "飛輪熱身",
+        "desc": "座椅調高、低阻力輕鬆踩",
+        "workSec": 180,
+        "restSec": 0
+      },
+      {
+        "name": "飛輪穩定有氧 1/2",
+        "desc": "能講完整句子的強度",
+        "workSec": 600,
+        "restSec": 0
+      },
+      {
+        "name": "飛輪穩定有氧 2/2",
+        "desc": "維持同樣強度，不要越踩越快",
+        "workSec": 600,
+        "restSec": 0
+      },
+      {
+        "name": "飛輪緩和",
+        "desc": "阻力調到最低慢慢踩",
+        "workSec": 120,
+        "restSec": 0
+      }
+    ]
+  }
+}
