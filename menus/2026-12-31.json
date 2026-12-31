@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-31",
+  "title": "小腿 + 肩推 + 核心",
+  "workout": {
+    "prepareSec": 15,
+    "rounds": 1,
+    "roundRestSec": 0,
+    "skipLastRest": true,
+    "exercises": [
+      {
+        "name": "飛輪熱身",
+        "desc": "座椅調高、低阻力輕鬆踩",
+        "workSec": 180,
+        "restSec": 30
+      },
+      {
+        "name": "單腳提踵",
+        "desc": "左右各15秒，快上慢下，腳尖不離地",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 18
+      },
+      {
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 9
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "單腳提踵",
+        "desc": "左右各15秒，快上慢下，腳尖不離地",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 18
+      },
+      {
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 9
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "單腳提踵",
+        "desc": "左右各15秒，快上慢下，腳尖不離地",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 18
+      },
+      {
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 9
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "單腳提踵",
+        "desc": "左右各15秒，快上慢下，腳尖不離地",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 18
+      },
+      {
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 9
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "單腳提踵",
+        "desc": "左右各15秒，快上慢下，腳尖不離地",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 18
+      },
+      {
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 9
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "單腳提踵",
+        "desc": "左右各15秒，快上慢下，腳尖不離地",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 18
+      },
+      {
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 9
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "單腳提踵",
+        "desc": "左右各15秒，快上慢下，腳尖不離地",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 18
+      },
+      {
+        "name": "站姿啞鈴肩推",
+        "desc": "肋骨收好，腰不後拱",
+        "workSec": 30,
+        "restSec": 15,
+        "weighted": true,
+        "kg": 9
+      },
+      {
+        "name": "前臂棒式",
+        "desc": "手肘在肩膀正下方，夾臀收肚子",
+        "workSec": 30,
+        "restSec": 60
+      },
+      {
+        "name": "啞鈴臀橋（可略過）",
+        "desc": "夾臀上推，頂端停 1 秒",
+        "workSec": 30,
+        "restSec": 30,
+        "weighted": true,
+        "kg": 10,
+        "optional": true
+      },
+      {
+        "name": "啞鈴臀橋（可略過）",
+        "desc": "夾臀上推，頂端停 1 秒",
+        "workSec": 30,
+        "restSec": 30,
+        "weighted": true,
+        "kg": 10,
+        "optional": true
+      },
+      {
+        "name": "啞鈴臀橋（可略過）",
+        "desc": "夾臀上推，頂端停 1 秒",
+        "workSec": 30,
+        "restSec": 30,
+        "weighted": true,
+        "kg": 10,
+        "optional": true
+      },
+      {
+        "name": "啞鈴臀橋（可略過）",
+        "desc": "夾臀上推，頂端停 1 秒",
+        "workSec": 30,
+        "restSec": 30,
+        "weighted": true,
+        "kg": 10,
+        "optional": true
+      }
+    ]
+  }
+}
